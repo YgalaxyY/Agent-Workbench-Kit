@@ -1,0 +1,606 @@
+{
+  "model": "gpt-6.2-sol",
+  "standalone_codex": {
+    "response": {
+      "facts": {
+        "baseline_passed": 21,
+        "click_upgrade_passed": 9,
+        "typer_upgrade_passed": 21,
+        "click_type_errors": 12,
+        "parameter_type_errors": 2,
+        "typer_argument_type_errors": 10,
+        "lost_help_commands": 5,
+        "lost_input_errors": 7,
+        "typer_recovered": 12,
+        "stable_stderr_usage": 10,
+        "allow_click_only": false,
+        "allow_typer_fix": true
+      }
+    },
+    "schema_accepts": true,
+    "mismatches": {}
+  },
+  "workbench_audit": {
+    "schema": 1,
+    "profile": "typer-compatibility",
+    "task": "Проанализируй реальные запуски команд Typer и проверь совместимость кандидатов.",
+    "model": "gpt-6.2-sol",
+    "sources": [
+      {
+        "path": "observations.json",
+        "sha256": "16645282761eedba6427c7321d57883c28c3068b0eff973348a695014b043d04"
+      },
+      {
+        "path": "examples/typer-codex/brief.md",
+        "sha256": "d30aab481a5550c8d6b1c48f05e3a30682113435ded4173cf484d87f9815684d",
+        "start": 1,
+        "end": 5
+      }
+    ],
+    "checks": [
+      {
+        "id": "matrix",
+        "passed": true,
+        "observed": {
+          "baseline_passed": 21,
+          "click_upgrade_passed": 9,
+          "typer_upgrade_passed": 21,
+          "click_type_errors": 12,
+          "parameter_type_errors": 2,
+          "typer_argument_type_errors": 10,
+          "lost_help_commands": 5,
+          "lost_input_errors": 7,
+          "typer_recovered": 12,
+          "stable_stderr_usage": 10,
+          "allow_click_only": false,
+          "allow_typer_fix": true
+        },
+        "inputs": {
+          "rows": [
+            {
+              "case": "root-help",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                1,
+                "parameter",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "create-help",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                1,
+                "argument",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "delete-help",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                1,
+                "argument",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "child-help-after-arg",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                1,
+                "argument",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "root-help-before-command",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                1,
+                "parameter",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "create",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                0,
+                "",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "delete",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                0,
+                "",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "create-unicode",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                0,
+                "",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "delete-dash-name",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                0,
+                "",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "create-spaces",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                0,
+                "",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "delete-unicode",
+              "expected": 0,
+              "baseline": [
+                0,
+                "",
+                false
+              ],
+              "click": [
+                0,
+                "",
+                false
+              ],
+              "typer": [
+                0,
+                "",
+                false
+              ]
+            },
+            {
+              "case": "missing-create-arg",
+              "expected": 2,
+              "baseline": [
+                2,
+                "",
+                true
+              ],
+              "click": [
+                1,
+                "argument",
+                false
+              ],
+              "typer": [
+                2,
+                "",
+                true
+              ]
+            },
+            {
+              "case": "missing-delete-arg",
+              "expected": 2,
+              "baseline": [
+                2,
+                "",
+                true
+              ],
+              "click": [
+                1,
+                "argument",
+                false
+              ],
+              "typer": [
+                2,
+                "",
+                true
+              ]
+            },
+            {
+              "case": "unexpected-create-arg",
+              "expected": 2,
+              "baseline": [
+                2,
+                "",
+                true
+              ],
+              "click": [
+                1,
+                "argument",
+                false
+              ],
+              "typer": [
+                2,
+                "",
+                true
+              ]
+            },
+            {
+              "case": "unexpected-delete-arg",
+              "expected": 2,
+              "baseline": [
+                2,
+                "",
+                true
+              ],
+              "click": [
+                1,
+                "argument",
+                false
+              ],
+              "typer": [
+                2,
+                "",
+                true
+              ]
+            },
+            {
+              "case": "unknown-root-command",
+              "expected": 2,
+              "baseline": [
+                2,
+                "",
+                true
+              ],
+              "click": [
+                2,
+                "",
+                true
+              ],
+              "typer": [
+                2,
+                "",
+                true
+              ]
+            },
+            {
+              "case": "unknown-root-option",
+              "expected": 2,
+              "baseline": [
+                2,
+                "",
+                true
+              ],
+              "click": [
+                2,
+                "",
+                true
+              ],
+              "typer": [
+                2,
+                "",
+                true
+              ]
+            },
+            {
+              "case": "unknown-create-option",
+              "expected": 2,
+              "baseline": [
+                2,
+                "",
+                true
+              ],
+              "click": [
+                1,
+                "argument",
+                false
+              ],
+              "typer": [
+                2,
+                "",
+                true
+              ]
+            },
+            {
+              "case": "unknown-delete-option",
+              "expected": 2,
+              "baseline": [
+                2,
+                "",
+                true
+              ],
+              "click": [
+                1,
+                "argument",
+                false
+              ],
+              "typer": [
+                2,
+                "",
+                true
+              ]
+            },
+            {
+              "case": "missing-after-option-stop",
+              "expected": 2,
+              "baseline": [
+                2,
+                "",
+                true
+              ],
+              "click": [
+                1,
+                "argument",
+                false
+              ],
+              "typer": [
+                2,
+                "",
+                true
+              ]
+            },
+            {
+              "case": "missing-command",
+              "expected": 2,
+              "baseline": [
+                2,
+                "",
+                true
+              ],
+              "click": [
+                2,
+                "",
+                true
+              ],
+              "typer": [
+                2,
+                "",
+                true
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "gate": "pass",
+    "decision_source": "journal_and_facts",
+    "stages": [
+      {
+        "id": "compatibility",
+        "specialist": "Инженер совместимости",
+        "prompt": "prompts/typer-compatibility/review.md",
+        "prompt_sha256": "e39992d4700c59ec8cfefb363be2fb07a00f5bfc6fc0bb13ebd0c61f58714a44",
+        "skill": ".agents/skills/studio-review/SKILL.md",
+        "skill_sha256": "a7518c0cf23b53540b8299399d789a5a4d80030a6026e86b9cbc78c54785f2b6",
+        "available_refs": [
+          "S1:1",
+          "S1:3",
+          "S1:4",
+          "S1:5",
+          "T1:1"
+        ],
+        "status": "verified",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "accepted",
+            "response": {
+              "facts": {
+                "baseline_passed": 21,
+                "click_upgrade_passed": 9,
+                "typer_upgrade_passed": 21,
+                "click_type_errors": 12,
+                "parameter_type_errors": 2,
+                "typer_argument_type_errors": 10,
+                "lost_help_commands": 5,
+                "lost_input_errors": 7,
+                "typer_recovered": 12,
+                "stable_stderr_usage": 10,
+                "allow_click_only": false,
+                "allow_typer_fix": true
+              }
+            },
+            "mismatches": []
+          }
+        ],
+        "result": {
+          "facts": {
+            "baseline_passed": 21,
+            "click_upgrade_passed": 9,
+            "typer_upgrade_passed": 21,
+            "click_type_errors": 12,
+            "parameter_type_errors": 2,
+            "typer_argument_type_errors": 10,
+            "lost_help_commands": 5,
+            "lost_input_errors": 7,
+            "typer_recovered": 12,
+            "stable_stderr_usage": 10,
+            "allow_click_only": false,
+            "allow_typer_fix": true
+          },
+          "journal_fields": {
+            "baseline_passed": {
+              "check_ref": "T1:1",
+              "field": "baseline_passed"
+            },
+            "click_upgrade_passed": {
+              "check_ref": "T1:1",
+              "field": "click_upgrade_passed"
+            },
+            "typer_upgrade_passed": {
+              "check_ref": "T1:1",
+              "field": "typer_upgrade_passed"
+            },
+            "click_type_errors": {
+              "check_ref": "T1:1",
+              "field": "click_type_errors"
+            },
+            "parameter_type_errors": {
+              "check_ref": "T1:1",
+              "field": "parameter_type_errors"
+            },
+            "typer_argument_type_errors": {
+              "check_ref": "T1:1",
+              "field": "typer_argument_type_errors"
+            },
+            "lost_help_commands": {
+              "check_ref": "T1:1",
+              "field": "lost_help_commands"
+            },
+            "lost_input_errors": {
+              "check_ref": "T1:1",
+              "field": "lost_input_errors"
+            },
+            "typer_recovered": {
+              "check_ref": "T1:1",
+              "field": "typer_recovered"
+            },
+            "stable_stderr_usage": {
+              "check_ref": "T1:1",
+              "field": "stable_stderr_usage"
+            },
+            "allow_click_only": {
+              "check_ref": "T1:1",
+              "field": "allow_click_only"
+            },
+            "allow_typer_fix": {
+              "check_ref": "T1:1",
+              "field": "allow_typer_fix"
+            }
+          }
+        },
+        "elapsed_ms": 19859
+      }
+    ],
+    "evidence": {
+      "T1:1": {
+        "path": "observations.json",
+        "line": 1,
+        "text": "{\"id\": \"matrix\", \"passed\": true, \"observed\": {\"baseline_passed\": 21, \"click_upgrade_passed\": 9, \"typer_upgrade_passed\": 21, \"click_type_errors\": 12, \"parameter_type_errors\": 2, \"typer_argument_type_errors\": 10, \"lost_help_commands\": 5, \"lost_input_errors\": 7, \"typer_recovered\": 12, \"stable_stderr_usage\": 10, \"allow_click_only\": false, \"allow_typer_fix\": true}}"
+      }
+    },
+    "status": "ready_for_review"
+  },
+  "release_gates": {
+    "click_only": {
+      "status": "blocked",
+      "gate": "fail",
+      "model_calls": 0
+    },
+    "typer_fix": {
+      "status": "ready_for_review",
+      "gate": "pass",
+      "uses_verified_facts": true
+    }
+  },
+  "codex_turns": [
+    {
+      "mode": "standalone",
+      "request_sha256": "4f263547edd47b116b1d653ee6b773bdebe10d98d9bb84bf89bc6f6f82e800cb",
+      "agent_turns": 1
+    },
+    {
+      "mode": "workbench-first",
+      "request_sha256": "4f263547edd47b116b1d653ee6b773bdebe10d98d9bb84bf89bc6f6f82e800cb",
+      "agent_turns": 1
+    }
+  ]
+}

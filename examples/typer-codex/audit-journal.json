@@ -1,0 +1,423 @@
+[
+  {
+    "id": "matrix",
+    "passed": true,
+    "observed": {
+      "baseline_passed": 21,
+      "click_upgrade_passed": 9,
+      "typer_upgrade_passed": 21,
+      "click_type_errors": 12,
+      "parameter_type_errors": 2,
+      "typer_argument_type_errors": 10,
+      "lost_help_commands": 5,
+      "lost_input_errors": 7,
+      "typer_recovered": 12,
+      "stable_stderr_usage": 10,
+      "allow_click_only": false,
+      "allow_typer_fix": true
+    },
+    "inputs": {
+      "rows": [
+        {
+          "case": "root-help",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            1,
+            "parameter",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "create-help",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            1,
+            "argument",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "delete-help",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            1,
+            "argument",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "child-help-after-arg",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            1,
+            "argument",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "root-help-before-command",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            1,
+            "parameter",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "create",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            0,
+            "",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "delete",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            0,
+            "",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "create-unicode",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            0,
+            "",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "delete-dash-name",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            0,
+            "",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "create-spaces",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            0,
+            "",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "delete-unicode",
+          "expected": 0,
+          "baseline": [
+            0,
+            "",
+            false
+          ],
+          "click": [
+            0,
+            "",
+            false
+          ],
+          "typer": [
+            0,
+            "",
+            false
+          ]
+        },
+        {
+          "case": "missing-create-arg",
+          "expected": 2,
+          "baseline": [
+            2,
+            "",
+            true
+          ],
+          "click": [
+            1,
+            "argument",
+            false
+          ],
+          "typer": [
+            2,
+            "",
+            true
+          ]
+        },
+        {
+          "case": "missing-delete-arg",
+          "expected": 2,
+          "baseline": [
+            2,
+            "",
+            true
+          ],
+          "click": [
+            1,
+            "argument",
+            false
+          ],
+          "typer": [
+            2,
+            "",
+            true
+          ]
+        },
+        {
+          "case": "unexpected-create-arg",
+          "expected": 2,
+          "baseline": [
+            2,
+            "",
+            true
+          ],
+          "click": [
+            1,
+            "argument",
+            false
+          ],
+          "typer": [
+            2,
+            "",
+            true
+          ]
+        },
+        {
+          "case": "unexpected-delete-arg",
+          "expected": 2,
+          "baseline": [
+            2,
+            "",
+            true
+          ],
+          "click": [
+            1,
+            "argument",
+            false
+          ],
+          "typer": [
+            2,
+            "",
+            true
+          ]
+        },
+        {
+          "case": "unknown-root-command",
+          "expected": 2,
+          "baseline": [
+            2,
+            "",
+            true
+          ],
+          "click": [
+            2,
+            "",
+            true
+          ],
+          "typer": [
+            2,
+            "",
+            true
+          ]
+        },
+        {
+          "case": "unknown-root-option",
+          "expected": 2,
+          "baseline": [
+            2,
+            "",
+            true
+          ],
+          "click": [
+            2,
+            "",
+            true
+          ],
+          "typer": [
+            2,
+            "",
+            true
+          ]
+        },
+        {
+          "case": "unknown-create-option",
+          "expected": 2,
+          "baseline": [
+            2,
+            "",
+            true
+          ],
+          "click": [
+            1,
+            "argument",
+            false
+          ],
+          "typer": [
+            2,
+            "",
+            true
+          ]
+        },
+        {
+          "case": "unknown-delete-option",
+          "expected": 2,
+          "baseline": [
+            2,
+            "",
+            true
+          ],
+          "click": [
+            1,
+            "argument",
+            false
+          ],
+          "typer": [
+            2,
+            "",
+            true
+          ]
+        },
+        {
+          "case": "missing-after-option-stop",
+          "expected": 2,
+          "baseline": [
+            2,
+            "",
+            true
+          ],
+          "click": [
+            1,
+            "argument",
+            false
+          ],
+          "typer": [
+            2,
+            "",
+            true
+          ]
+        },
+        {
+          "case": "missing-command",
+          "expected": 2,
+          "baseline": [
+            2,
+            "",
+            true
+          ],
+          "click": [
+            2,
+            "",
+            true
+          ],
+          "typer": [
+            2,
+            "",
+            true
+          ]
+        }
+      ]
+    }
+  }
+]

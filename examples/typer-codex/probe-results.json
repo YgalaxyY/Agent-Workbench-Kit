@@ -1,0 +1,915 @@
+{
+  "source": {
+    "url": "https://raw.githubusercontent.com/fastapi/typer/0.15.3/docs_src/commands/arguments/tutorial001.py",
+    "sha256": "1c43a31035478df1345460b8b889e94d4aa9e1a5bd39913e8cd251eeabb41ace"
+  },
+  "python": "3.12.10",
+  "platform": "win32",
+  "dependencies": {
+    "baseline": {
+      "click": "8.1.8",
+      "colorama": "0.4.6",
+      "markdown-it-py": "3.0.0",
+      "mdurl": "0.1.2",
+      "pygments": "2.19.1",
+      "rich": "14.0.0",
+      "shellingham": "1.5.4",
+      "typer": "0.15.3",
+      "typing_extensions": "4.13.2"
+    },
+    "click-upgrade": {
+      "click": "8.2.0",
+      "colorama": "0.4.6",
+      "markdown-it-py": "3.0.0",
+      "mdurl": "0.1.2",
+      "pygments": "2.19.1",
+      "rich": "14.0.0",
+      "shellingham": "1.5.4",
+      "typer": "0.15.3",
+      "typing_extensions": "4.13.2"
+    },
+    "typer-upgrade": {
+      "click": "8.2.0",
+      "colorama": "0.4.6",
+      "markdown-it-py": "3.0.0",
+      "mdurl": "0.1.2",
+      "pygments": "2.19.1",
+      "rich": "14.0.0",
+      "shellingham": "1.5.4",
+      "typer": "0.16.0",
+      "typing_extensions": "4.13.2"
+    }
+  },
+  "records": [
+    {
+      "build": "baseline",
+      "case": "root-help",
+      "args": [
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "baseline",
+      "case": "create-help",
+      "args": [
+        "create",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "baseline",
+      "case": "delete-help",
+      "args": [
+        "delete",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "Usage: tutorial001.py delete [OPTIONS] USERNAME"
+    },
+    {
+      "build": "baseline",
+      "case": "child-help-after-arg",
+      "args": [
+        "create",
+        "Alice",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "baseline",
+      "case": "root-help-before-command",
+      "args": [
+        "--help",
+        "create"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "baseline",
+      "case": "create",
+      "args": [
+        "create",
+        "Alice"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Creating user: Alice"
+    },
+    {
+      "build": "baseline",
+      "case": "delete",
+      "args": [
+        "delete",
+        "Bob"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Deleting user: Bob"
+    },
+    {
+      "build": "baseline",
+      "case": "create-unicode",
+      "args": [
+        "create",
+        "Zoë"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Creating user: Zoë"
+    },
+    {
+      "build": "baseline",
+      "case": "delete-dash-name",
+      "args": [
+        "delete",
+        "--",
+        "-Bob"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Deleting user: -Bob"
+    },
+    {
+      "build": "baseline",
+      "case": "create-spaces",
+      "args": [
+        "create",
+        "Alice Green"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Creating user: Alice Green"
+    },
+    {
+      "build": "baseline",
+      "case": "delete-unicode",
+      "args": [
+        "delete",
+        "Денис"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Deleting user: Денис"
+    },
+    {
+      "build": "baseline",
+      "case": "missing-create-arg",
+      "args": [
+        "create"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "baseline",
+      "case": "missing-delete-arg",
+      "args": [
+        "delete"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py delete [OPTIONS] USERNAME"
+    },
+    {
+      "build": "baseline",
+      "case": "unexpected-create-arg",
+      "args": [
+        "create",
+        "Alice",
+        "Bob"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "baseline",
+      "case": "unexpected-delete-arg",
+      "args": [
+        "delete",
+        "Alice",
+        "Bob"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py delete [OPTIONS] USERNAME"
+    },
+    {
+      "build": "baseline",
+      "case": "unknown-root-command",
+      "args": [
+        "rename"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "baseline",
+      "case": "unknown-root-option",
+      "args": [
+        "--bogus"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "baseline",
+      "case": "unknown-create-option",
+      "args": [
+        "create",
+        "--bogus"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "baseline",
+      "case": "unknown-delete-option",
+      "args": [
+        "delete",
+        "--bogus"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py delete [OPTIONS] USERNAME"
+    },
+    {
+      "build": "baseline",
+      "case": "missing-after-option-stop",
+      "args": [
+        "create",
+        "--"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "baseline",
+      "case": "missing-command",
+      "args": [],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "click-upgrade",
+      "case": "root-help",
+      "args": [
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: Parameter.make_metavar() missing 1 required positional argument:"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "create-help",
+      "args": [
+        "create",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "delete-help",
+      "args": [
+        "delete",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "child-help-after-arg",
+      "args": [
+        "create",
+        "Alice",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "root-help-before-command",
+      "args": [
+        "--help",
+        "create"
+      ],
+      "expected_exit": 0,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: Parameter.make_metavar() missing 1 required positional argument:"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "create",
+      "args": [
+        "create",
+        "Alice"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Creating user: Alice"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "delete",
+      "args": [
+        "delete",
+        "Bob"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Deleting user: Bob"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "create-unicode",
+      "args": [
+        "create",
+        "Zoë"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Creating user: Zoë"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "delete-dash-name",
+      "args": [
+        "delete",
+        "--",
+        "-Bob"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Deleting user: -Bob"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "create-spaces",
+      "args": [
+        "create",
+        "Alice Green"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Creating user: Alice Green"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "delete-unicode",
+      "args": [
+        "delete",
+        "Денис"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Deleting user: Денис"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "missing-create-arg",
+      "args": [
+        "create"
+      ],
+      "expected_exit": 2,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "missing-delete-arg",
+      "args": [
+        "delete"
+      ],
+      "expected_exit": 2,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "unexpected-create-arg",
+      "args": [
+        "create",
+        "Alice",
+        "Bob"
+      ],
+      "expected_exit": 2,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "unexpected-delete-arg",
+      "args": [
+        "delete",
+        "Alice",
+        "Bob"
+      ],
+      "expected_exit": 2,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "unknown-root-command",
+      "args": [
+        "rename"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "click-upgrade",
+      "case": "unknown-root-option",
+      "args": [
+        "--bogus"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "click-upgrade",
+      "case": "unknown-create-option",
+      "args": [
+        "create",
+        "--bogus"
+      ],
+      "expected_exit": 2,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "unknown-delete-option",
+      "args": [
+        "delete",
+        "--bogus"
+      ],
+      "expected_exit": 2,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "missing-after-option-stop",
+      "args": [
+        "create",
+        "--"
+      ],
+      "expected_exit": 2,
+      "exit": 1,
+      "type_error": true,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "TypeError: TyperArgument.make_metavar() takes 1 positional argument but 2 were"
+    },
+    {
+      "build": "click-upgrade",
+      "case": "missing-command",
+      "args": [],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "root-help",
+      "args": [
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "create-help",
+      "args": [
+        "create",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "delete-help",
+      "args": [
+        "delete",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "Usage: tutorial001.py delete [OPTIONS] USERNAME"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "child-help-after-arg",
+      "args": [
+        "create",
+        "Alice",
+        "--help"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "root-help-before-command",
+      "args": [
+        "--help",
+        "create"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": true,
+      "stderr_usage": false,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "create",
+      "args": [
+        "create",
+        "Alice"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Creating user: Alice"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "delete",
+      "args": [
+        "delete",
+        "Bob"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Deleting user: Bob"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "create-unicode",
+      "args": [
+        "create",
+        "Zoë"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Creating user: Zoë"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "delete-dash-name",
+      "args": [
+        "delete",
+        "--",
+        "-Bob"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Deleting user: -Bob"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "create-spaces",
+      "args": [
+        "create",
+        "Alice Green"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Creating user: Alice Green"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "delete-unicode",
+      "args": [
+        "delete",
+        "Денис"
+      ],
+      "expected_exit": 0,
+      "exit": 0,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": false,
+      "diagnostic": "Deleting user: Денис"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "missing-create-arg",
+      "args": [
+        "create"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "missing-delete-arg",
+      "args": [
+        "delete"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py delete [OPTIONS] USERNAME"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "unexpected-create-arg",
+      "args": [
+        "create",
+        "Alice",
+        "Bob"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "unexpected-delete-arg",
+      "args": [
+        "delete",
+        "Alice",
+        "Bob"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py delete [OPTIONS] USERNAME"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "unknown-root-command",
+      "args": [
+        "rename"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "unknown-root-option",
+      "args": [
+        "--bogus"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "unknown-create-option",
+      "args": [
+        "create",
+        "--bogus"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "unknown-delete-option",
+      "args": [
+        "delete",
+        "--bogus"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py delete [OPTIONS] USERNAME"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "missing-after-option-stop",
+      "args": [
+        "create",
+        "--"
+      ],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py create [OPTIONS] USERNAME"
+    },
+    {
+      "build": "typer-upgrade",
+      "case": "missing-command",
+      "args": [],
+      "expected_exit": 2,
+      "exit": 2,
+      "type_error": false,
+      "stdout_usage": false,
+      "stderr_usage": true,
+      "diagnostic": "Usage: tutorial001.py [OPTIONS] COMMAND [ARGS]..."
+    }
+  ]
+}

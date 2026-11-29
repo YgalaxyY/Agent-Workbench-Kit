@@ -20,3 +20,18 @@ jobs:
         run: python -B -X utf8 -m unittest discover -s tests -v
       - name: Check catalog release
         run: python -B -X utf8 tools/catalog_release_checks.py
+
+  typer-compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run actual Typer and Click versions
+        run: python -B -X utf8 examples/typer-codex/probe.py --install --work "$RUNNER_TEMP/typer-lab" --out "$RUNNER_TEMP/typer-probe.json"
+      - name: Check the compatibility matrix
+        env:
+          WORKBENCH_TYPER_PROBE: ${{ runner.temp }}/typer-probe.json
+        run: python -B -X utf8 -m unittest discover -s tests -p test_typer_codex.py -v

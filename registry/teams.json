@@ -179,5 +179,75 @@
         "derive_from_check_inputs": true
       }
     ]
+  },
+  "typer-compatibility": {
+    "name": "Внешняя проверка совместимости Typer и Click",
+    "task": "Проанализируй реальные запуски команд Typer и проверь совместимость кандидатов.",
+    "brief": "examples/typer-codex/brief.md",
+    "journal": "examples/typer-codex/audit-journal.json",
+    "decision": "verified-facts",
+    "specialists": [
+      {
+        "id": "compatibility",
+        "name": "Инженер совместимости",
+        "skill": "studio-review",
+        "prompt": "prompts/typer-compatibility/review.md",
+        "checks": [
+          "matrix"
+        ],
+        "sources": [],
+        "derive_from_check_inputs": true,
+        "facts": {
+          "baseline_passed": {
+            "check": "matrix",
+            "field": "baseline_passed"
+          },
+          "click_upgrade_passed": {
+            "check": "matrix",
+            "field": "click_upgrade_passed"
+          },
+          "typer_upgrade_passed": {
+            "check": "matrix",
+            "field": "typer_upgrade_passed"
+          },
+          "click_type_errors": {
+            "check": "matrix",
+            "field": "click_type_errors"
+          },
+          "parameter_type_errors": {
+            "check": "matrix",
+            "field": "parameter_type_errors"
+          },
+          "typer_argument_type_errors": {
+            "check": "matrix",
+            "field": "typer_argument_type_errors"
+          },
+          "lost_help_commands": {
+            "check": "matrix",
+            "field": "lost_help_commands"
+          },
+          "lost_input_errors": {
+            "check": "matrix",
+            "field": "lost_input_errors"
+          },
+          "typer_recovered": {
+            "check": "matrix",
+            "field": "typer_recovered"
+          },
+          "stable_stderr_usage": {
+            "check": "matrix",
+            "field": "stable_stderr_usage"
+          },
+          "allow_click_only": {
+            "check": "matrix",
+            "field": "allow_click_only"
+          },
+          "allow_typer_fix": {
+            "check": "matrix",
+            "field": "allow_typer_fix"
+          }
+        }
+      }
+    ]
   }
 }
