@@ -1,0 +1,2 @@
+# Keep the bytes of the public fixture stable for the published receipt.
+examples/workshop/numpy-notes.md -text whitespace=cr-at-eol

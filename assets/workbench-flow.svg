@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 396" role="img" aria-labelledby="title desc">
+  <title id="title">Как проходит один запуск Agent Workbench</title>
+  <desc id="desc">Запрос и файлы направляются в подборщик. Исследователь и исполнитель запускаются параллельно. Проверяющий сверяет оба ответа и источники. Программа сохраняет отчёт с привязкой к строкам.</desc>
+  <defs>
+    <linearGradient id="bg">
+      <stop stop-color="#121923"/><stop offset="1" stop-color="#26253d"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#bdb3ec"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="394" rx="19" fill="url(#bg)" stroke="#56617b" stroke-width="2"/>
+  <g fill="none" stroke="#bdb3ec" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M207 186h38"/>
+    <path d="M447 186h20v-53h29"/>
+    <path d="M447 186h20v72h29"/>
+    <path d="M692 133h18v53h33"/>
+    <path d="M692 258h18v-72h33"/>
+    <path d="M851 239v64"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="28" y="43" font-size="31" font-weight="700" fill="#f1f3fb">Как проходит один запуск</text>
+    <text x="28" y="69" font-size="17" fill="#b8c4d8">Роли получают явные источники, а итог сохраняет доказательства и вердикт</text>
+    <g fill="#202b3b" stroke="#64758f">
+      <rect x="28" y="136" width="178" height="102" rx="10"/>
+      <rect x="247" y="136" width="200" height="102" rx="10"/>
+      <rect x="497" y="87" width="195" height="91" rx="10"/>
+      <rect x="497" y="211" width="195" height="92" rx="10"/>
+    </g>
+    <g fill="#302d4b" stroke="#9d8ac7">
+      <rect x="745" y="136" width="226" height="103" rx="10"/>
+      <rect x="745" y="305" width="226" height="61" rx="10"/>
+    </g>
+    <g font-size="19" font-weight="650" fill="#f5f3fd">
+      <text x="43" y="166">Запрос и файлы</text>
+      <text x="263" y="166">Подбор контекста</text>
+      <text x="514" y="118">Исследователь</text>
+      <text x="514" y="242">Исполнитель</text>
+      <text x="762" y="166">Проверяющий</text>
+      <text x="762" y="331">Отчёт JSON</text>
+    </g>
+    <g font-size="15" fill="#d0d8e7">
+      <text x="43" y="193">Задача пользователя</text>
+      <text x="43" y="216">Строки исходников</text>
+      <text x="263" y="193">Процедура и материалы</text>
+      <text x="263" y="216">Критерий готовности</text>
+      <text x="514" y="143">Факты и ограничения</text>
+      <text x="514" y="267">Результат и ссылки</text>
+      <text x="762" y="193">Сверка с исходниками</text>
+      <text x="762" y="216">До одной доработки</text>
+      <text x="762" y="353">Вердикт и точные строки</text>
+    </g>
+    <text x="28" y="321" font-size="15" fill="#d3c1fc">При необходимости программа вызывает проверяемый инструмент</text>
+    <text x="28" y="349" font-size="17" font-weight="650" fill="#cabcf4">Две роли работают независимо</text>
+    <text x="28" y="373" font-size="15" fill="#c8d0e3">Проверяющий видит оба ответа и исходники</text>
+  </g>
+</svg>
