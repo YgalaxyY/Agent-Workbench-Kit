@@ -1,0 +1,132 @@
+[
+  {
+    "id": "new-route",
+    "passed": false,
+    "observed": {
+      "state": "cached",
+      "title": "Previous snapshot",
+      "topics": [
+        "code"
+      ],
+      "refresh_error": "ValueError",
+      "cache_preserved": true,
+      "raw_details_absent": true,
+      "disk_matches_view": true
+    },
+    "expected": {
+      "state": "refreshed",
+      "title": "Updated snapshot",
+      "topics": [
+        "code"
+      ],
+      "refresh_error": null,
+      "cache_preserved": false,
+      "raw_details_absent": true,
+      "disk_matches_view": true
+    }
+  },
+  {
+    "id": "timeout",
+    "passed": true,
+    "observed": {
+      "state": "cached",
+      "title": "Previous snapshot",
+      "topics": [
+        "code"
+      ],
+      "refresh_error": "TimeoutError",
+      "cache_preserved": true,
+      "raw_details_absent": true,
+      "disk_matches_view": true
+    },
+    "expected": {
+      "state": "cached",
+      "title": "Previous snapshot",
+      "topics": [
+        "code"
+      ],
+      "refresh_error": "TimeoutError",
+      "cache_preserved": true,
+      "raw_details_absent": true,
+      "disk_matches_view": true
+    }
+  },
+  {
+    "id": "dangling-reference",
+    "passed": true,
+    "observed": {
+      "state": "cached",
+      "title": "Previous snapshot",
+      "topics": [
+        "code"
+      ],
+      "refresh_error": "ValueError",
+      "cache_preserved": true,
+      "raw_details_absent": true,
+      "disk_matches_view": true
+    },
+    "expected": {
+      "state": "cached",
+      "title": "Previous snapshot",
+      "topics": [
+        "code"
+      ],
+      "refresh_error": "ValueError",
+      "cache_preserved": true,
+      "raw_details_absent": true,
+      "disk_matches_view": true
+    }
+  },
+  {
+    "id": "missing-required-route",
+    "passed": true,
+    "observed": {
+      "state": "cached",
+      "title": "Previous snapshot",
+      "topics": [
+        "code"
+      ],
+      "refresh_error": "ValueError",
+      "cache_preserved": true,
+      "raw_details_absent": true,
+      "disk_matches_view": true
+    },
+    "expected": {
+      "state": "cached",
+      "title": "Previous snapshot",
+      "topics": [
+        "code"
+      ],
+      "refresh_error": "ValueError",
+      "cache_preserved": true,
+      "raw_details_absent": true,
+      "disk_matches_view": true
+    }
+  },
+  {
+    "id": "unknown-schema",
+    "passed": true,
+    "observed": {
+      "state": "cached",
+      "title": "Previous snapshot",
+      "topics": [
+        "code"
+      ],
+      "refresh_error": "ValueError",
+      "cache_preserved": true,
+      "raw_details_absent": true,
+      "disk_matches_view": true
+    },
+    "expected": {
+      "state": "cached",
+      "title": "Previous snapshot",
+      "topics": [
+        "code"
+      ],
+      "refresh_error": "ValueError",
+      "cache_preserved": true,
+      "raw_details_absent": true,
+      "disk_matches_view": true
+    }
+  }
+]

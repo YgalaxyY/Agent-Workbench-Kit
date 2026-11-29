@@ -38,6 +38,7 @@ STOP = set(
     "найди исправь только источник работу the and with for check about can you".split()
 )
 PUBLIC_ID = re.compile(r"(?:BMC-[0-9]{4}|AUTO-[a-f0-9]{18}|LIVE-[a-zA-Z0-9-]{1,80})")
+ROUTE_ID = re.compile(r"[a-z][a-z0-9_-]{0,63}")
 HASH = re.compile(r"[0-9a-f]{64}")
 TITLE = re.compile(r"[\w .,&+():!?\-/–—«»]+", re.UNICODE)
 SENSITIVE_TITLE = re.compile(r"(?i)(?:www\.|https?\b|ftp\b|\.env\b|bearer\b|(?:ghp|gho|github_pat|sk)_[\w-]+|\bAKIA[0-9A-Z]{16}\b)")
@@ -123,7 +124,7 @@ def project(raw, catalog, checked_at):
     seen_tasks = set()
     for task in tasks:
         ident = task.get("id") if isinstance(task, dict) else None
-        if not isinstance(ident, str) or ident not in TASKS or ident in seen_tasks:
+        if not isinstance(ident, str) or not ROUTE_ID.fullmatch(ident) or ident in seen_tasks:
             raise ValueError("Неверный или повторный ID маршрута.")
         seen_tasks.add(ident)
         steps = task.get("steps")
@@ -133,10 +134,11 @@ def project(raw, catalog, checked_at):
             refs = step.get("resources") if isinstance(step, dict) else None
             if not isinstance(refs, list) or any(not isinstance(key, str) or key not in by_id for key in refs):
                 raise ValueError("Неверные ссылки маршрута.")
-            for key in refs:
-                tags[key].add(ident)
-    if seen_tasks != TASKS:
-        raise ValueError("Изменился набор маршрутов каталога.")
+            if ident in TASKS:
+                for key in refs:
+                    tags[key].add(ident)
+    if not TASKS.issubset(seen_tasks):
+        raise ValueError("Отсутствуют обязательные маршруты каталога.")
 
     curated = {card["id"]: card for card in catalog}
     selected = curated.keys() | REFERENCE_IDS

@@ -1,0 +1,613 @@
+{
+  "schema": 1,
+  "profile": "catalog-release",
+  "task": "Проверь готовность обновления клиента Bookmarkcore к расширению публичного каталога. Новый корректный маршрут должен приниматься. При недоступности или повреждении источника рабочий каталог должен оставаться доступен. Проверь правила публикации данных и дай решение по релизу.",
+  "model": "Qwen3-4B",
+  "sources": [
+    {
+      "path": "examples/catalog-release/brief.md",
+      "sha256": "06d6bf741d7853b229b3247d7988c2b6fd6b1d3e784a2bf1a3cc127f937b0e12",
+      "start": 1,
+      "end": 7
+    },
+    {
+      "path": "examples/catalog-release/checks-before.json",
+      "sha256": "9c54aec2ae87e3f4d225f4d9d461c9cddd8354092851f4748b1a9c0c31c4b6d4"
+    },
+    {
+      "path": "tools/agent_context.py",
+      "sha256": "26462cb0b4e30cd22439492febfb8e5a920966ff06281528681412a3adc62b24",
+      "start": 103,
+      "end": 180
+    },
+    {
+      "path": "tools/agent_context.py",
+      "sha256": "26462cb0b4e30cd22439492febfb8e5a920966ff06281528681412a3adc62b24",
+      "start": 243,
+      "end": 258
+    },
+    {
+      "path": "tools/agent_context.py",
+      "sha256": "26462cb0b4e30cd22439492febfb8e5a920966ff06281528681412a3adc62b24",
+      "start": 261,
+      "end": 283
+    },
+    {
+      "path": "tools/catalog_release_checks.py",
+      "sha256": "def963f0ae4c5be7618a9d8c8107fd829c3005a7a6d5969a2ea58eeded29a2ae",
+      "start": 56,
+      "end": 87
+    }
+  ],
+  "checks": [
+    {
+      "id": "new-route",
+      "passed": true,
+      "observed": {
+        "state": "refreshed",
+        "title": "Updated snapshot",
+        "topics": [
+          "code"
+        ],
+        "refresh_error": null,
+        "cache_preserved": false,
+        "raw_details_absent": true,
+        "disk_matches_view": true
+      },
+      "expected": {
+        "state": "refreshed",
+        "title": "Updated snapshot",
+        "topics": [
+          "code"
+        ],
+        "refresh_error": null,
+        "cache_preserved": false,
+        "raw_details_absent": true,
+        "disk_matches_view": true
+      }
+    },
+    {
+      "id": "timeout",
+      "passed": true,
+      "observed": {
+        "state": "cached",
+        "title": "Previous snapshot",
+        "topics": [
+          "code"
+        ],
+        "refresh_error": "TimeoutError",
+        "cache_preserved": true,
+        "raw_details_absent": true,
+        "disk_matches_view": true
+      },
+      "expected": {
+        "state": "cached",
+        "title": "Previous snapshot",
+        "topics": [
+          "code"
+        ],
+        "refresh_error": "TimeoutError",
+        "cache_preserved": true,
+        "raw_details_absent": true,
+        "disk_matches_view": true
+      }
+    },
+    {
+      "id": "dangling-reference",
+      "passed": true,
+      "observed": {
+        "state": "cached",
+        "title": "Previous snapshot",
+        "topics": [
+          "code"
+        ],
+        "refresh_error": "ValueError",
+        "cache_preserved": true,
+        "raw_details_absent": true,
+        "disk_matches_view": true
+      },
+      "expected": {
+        "state": "cached",
+        "title": "Previous snapshot",
+        "topics": [
+          "code"
+        ],
+        "refresh_error": "ValueError",
+        "cache_preserved": true,
+        "raw_details_absent": true,
+        "disk_matches_view": true
+      }
+    },
+    {
+      "id": "missing-required-route",
+      "passed": true,
+      "observed": {
+        "state": "cached",
+        "title": "Previous snapshot",
+        "topics": [
+          "code"
+        ],
+        "refresh_error": "ValueError",
+        "cache_preserved": true,
+        "raw_details_absent": true,
+        "disk_matches_view": true
+      },
+      "expected": {
+        "state": "cached",
+        "title": "Previous snapshot",
+        "topics": [
+          "code"
+        ],
+        "refresh_error": "ValueError",
+        "cache_preserved": true,
+        "raw_details_absent": true,
+        "disk_matches_view": true
+      }
+    },
+    {
+      "id": "unknown-schema",
+      "passed": true,
+      "observed": {
+        "state": "cached",
+        "title": "Previous snapshot",
+        "topics": [
+          "code"
+        ],
+        "refresh_error": "ValueError",
+        "cache_preserved": true,
+        "raw_details_absent": true,
+        "disk_matches_view": true
+      },
+      "expected": {
+        "state": "cached",
+        "title": "Previous snapshot",
+        "topics": [
+          "code"
+        ],
+        "refresh_error": "ValueError",
+        "cache_preserved": true,
+        "raw_details_absent": true,
+        "disk_matches_view": true
+      }
+    }
+  ],
+  "gate": "pass",
+  "stages": [
+    {
+      "id": "contract",
+      "specialist": "Инженер API-контракта",
+      "prompt": "prompts/catalog-release/contract.md",
+      "prompt_sha256": "698e7483f2939047e12c5dd7e46b250e0fe5fc48e86b998acd57060c96d26b9b",
+      "skill": ".agents/skills/studio-research/SKILL.md",
+      "skill_sha256": "fccf0ce9566e12d7b87704b1059ad04fba7134c0fde1ec1510fbc04026b6c79e",
+      "available_refs": [
+        "S1:1",
+        "S1:3",
+        "S1:4",
+        "S1:5",
+        "S1:6",
+        "S1:7",
+        "S3:103",
+        "S3:104",
+        "S3:105",
+        "S3:106",
+        "S3:107",
+        "S3:108",
+        "S3:109",
+        "S3:110",
+        "S3:111",
+        "S3:112",
+        "S3:113",
+        "S3:114",
+        "S3:116",
+        "S3:117",
+        "S3:118",
+        "S3:119",
+        "S3:120",
+        "S3:121",
+        "S3:123",
+        "S3:124",
+        "S3:125",
+        "S3:126",
+        "S3:127",
+        "S3:128",
+        "S3:129",
+        "S3:130",
+        "S3:131",
+        "S3:132",
+        "S3:133",
+        "S3:134",
+        "S3:135",
+        "S3:136",
+        "S3:137",
+        "S3:138",
+        "S3:139",
+        "S3:140",
+        "S3:141",
+        "S3:143",
+        "S3:144",
+        "S3:145",
+        "S3:146",
+        "S3:147",
+        "S3:148",
+        "S3:149",
+        "S3:150",
+        "S3:151",
+        "S3:152",
+        "S3:153",
+        "S3:154",
+        "S3:155",
+        "S3:156",
+        "S3:157",
+        "S3:158",
+        "S3:159",
+        "S3:160",
+        "S3:161",
+        "S3:162",
+        "S3:163",
+        "S3:164",
+        "S3:165",
+        "S3:166",
+        "S3:167",
+        "S3:168",
+        "S3:169",
+        "S3:170",
+        "S3:171",
+        "S3:172",
+        "S3:173",
+        "S3:174",
+        "S3:175",
+        "S3:176",
+        "S3:177",
+        "S3:178",
+        "S3:179",
+        "S3:180",
+        "T1:1",
+        "T1:3",
+        "T1:4",
+        "T1:5"
+      ],
+      "status": "verified",
+      "result": {
+        "summary": "Обновление клиента Bookmarkcore совместимо с добавлением маршрутов в публичный каталог. Новые маршруты принимаются, а старые сохраняются. При ошибке или повреждении источника сохраняется последняя запись и кэш.",
+        "items": [
+          {
+            "claim": "Новый маршрут должен быть принят клиентом.",
+            "refs": [
+              "S3:127",
+              "T1:1"
+            ]
+          },
+          {
+            "claim": "При отсутствии обязательного маршрута или повреждении источника сохраняется последняя запись.",
+            "refs": [
+              "S3:140",
+              "T1:4"
+            ]
+          },
+          {
+            "claim": "Служебные данные и подробности из сырого ответа не попадают в локальную проекцию.",
+            "refs": [
+              "S3:119",
+              "T1:5"
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 119329
+    },
+    {
+      "id": "reliability",
+      "specialist": "Инженер надёжности",
+      "prompt": "prompts/catalog-release/reliability.md",
+      "prompt_sha256": "241eb09e5d50a77c54a2f89f38095064e14c863d04f3892964c5ab0d919df618",
+      "skill": ".agents/skills/studio-debug/SKILL.md",
+      "skill_sha256": "54c392c798f58c0f93455614d6af6fb57c1dac7e0995b16289d1d06865ff45af",
+      "available_refs": [
+        "S1:1",
+        "S1:3",
+        "S1:4",
+        "S1:5",
+        "S1:6",
+        "S1:7",
+        "S4:243",
+        "S4:244",
+        "S4:245",
+        "S4:246",
+        "S4:247",
+        "S4:248",
+        "S4:249",
+        "S4:250",
+        "S4:251",
+        "S4:252",
+        "S4:253",
+        "S4:254",
+        "S4:255",
+        "S4:256",
+        "S4:257",
+        "S4:258",
+        "S5:261",
+        "S5:262",
+        "S5:263",
+        "S5:264",
+        "S5:265",
+        "S5:266",
+        "S5:267",
+        "S5:269",
+        "S5:270",
+        "S5:271",
+        "S5:272",
+        "S5:273",
+        "S5:274",
+        "S5:275",
+        "S5:276",
+        "S5:277",
+        "S5:278",
+        "S5:279",
+        "S5:280",
+        "S5:281",
+        "S5:282",
+        "S5:283",
+        "T1:2",
+        "T1:3"
+      ],
+      "status": "verified",
+      "result": {
+        "summary": "Обновление Bookmarkcore готово к расширению публичного каталога. Клиент принимает корректные маршруты, сохраняет существующие и обновляет видимую карточку. При ошибке сохраняется старый кэш и не попадают служебные данные.",
+        "items": [
+          {
+            "claim": "Клиент принимает новые маршруты и сохраняет существующие.",
+            "refs": [
+              "S4:253",
+              "T1:2"
+            ]
+          },
+          {
+            "claim": "При ошибке сохраняется старый кэш и не попадают служебные данные.",
+            "refs": [
+              "S4:254",
+              "T1:3"
+            ]
+          },
+          {
+            "claim": "Поведение соответствует ожиданиям по обновлению и отказу.",
+            "refs": [
+              "S5:265",
+              "T1:2"
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 118938
+    },
+    {
+      "id": "qa",
+      "specialist": "Инженер по тестированию",
+      "prompt": "prompts/catalog-release/qa.md",
+      "prompt_sha256": "dca2af53450012f010c78bd93512a847543f6f20a1e4d0f58ae9756dcf2adda7",
+      "skill": ".agents/skills/studio-review/SKILL.md",
+      "skill_sha256": "a7518c0cf23b53540b8299399d789a5a4d80030a6026e86b9cbc78c54785f2b6",
+      "available_refs": [
+        "S1:1",
+        "S1:3",
+        "S1:4",
+        "S1:5",
+        "S1:6",
+        "S1:7",
+        "S6:56",
+        "S6:57",
+        "S6:58",
+        "S6:59",
+        "S6:60",
+        "S6:61",
+        "S6:62",
+        "S6:63",
+        "S6:64",
+        "S6:65",
+        "S6:66",
+        "S6:67",
+        "S6:68",
+        "S6:69",
+        "S6:70",
+        "S6:71",
+        "S6:72",
+        "S6:73",
+        "S6:74",
+        "S6:75",
+        "S6:76",
+        "S6:77",
+        "S6:78",
+        "S6:79",
+        "S6:80",
+        "S6:81",
+        "S6:82",
+        "S6:83",
+        "S6:84",
+        "S6:85",
+        "S6:86",
+        "S6:87",
+        "T0:1",
+        "T1:1",
+        "T1:2",
+        "T1:3",
+        "T1:4",
+        "T1:5"
+      ],
+      "status": "verified",
+      "result": {
+        "summary": "Набор тестов успешно различает старое и новое поведение.",
+        "items": [
+          {
+            "claim": "Новый маршрут принимается и обновляется корректно.",
+            "refs": [
+              "S6:58",
+              "T1:1"
+            ]
+          },
+          {
+            "claim": "Тайм-аут приводит к сохранению старой версии и кэша.",
+            "refs": [
+              "S6:59",
+              "T1:2"
+            ]
+          },
+          {
+            "claim": "Битая ссылка приводит к сохранению старой версии и кэша.",
+            "refs": [
+              "S6:60",
+              "T1:3"
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 109704
+    },
+    {
+      "id": "release",
+      "specialist": "Релиз-инженер",
+      "prompt": "prompts/catalog-release/release.md",
+      "prompt_sha256": "093e7616b2f7a40a4982614c0df9bdf20e145a8a17d869c10ebedd296fe1e43e",
+      "skill": ".agents/skills/studio-planning/SKILL.md",
+      "skill_sha256": "e08d5abaa28fd5833e1740b9a603b994d882bdf027a79b11a6b93779064b5cc1",
+      "available_refs": [
+        "S1:1",
+        "S1:3",
+        "S1:4",
+        "S1:5",
+        "S1:6",
+        "S1:7",
+        "S3:119",
+        "S3:127",
+        "S3:140",
+        "S4:253",
+        "S4:254",
+        "S5:265",
+        "S6:58",
+        "S6:59",
+        "S6:60",
+        "T1:1",
+        "T1:2",
+        "T1:3",
+        "T1:4",
+        "T1:5"
+      ],
+      "status": "verified",
+      "result": {
+        "verdict": "accept",
+        "reason": "Все три независимых заключения подтверждают, что обновление клиента Bookmarkcore готово к расширению публичного каталога. Клиент принимает корректные маршруты, сохраняет существующие и обновляет видимую карточку. При ошибке сохраняется старый кэш и не попадают служебные данные. Проверки показывают, что все пять контрольных сценариев прошли успешно. Ограничение тестовой среды и отдельная выкладка по публикации сайта и включению нового маршрута в продакшене также учтены.",
+        "items": [
+          {
+            "claim": "Новый маршрут должен быть принят клиентом.",
+            "refs": [
+              "S1:4",
+              "T1:1"
+            ]
+          },
+          {
+            "claim": "При отсутствии обязательного маршрута или повреждении источника сохраняется последняя запись.",
+            "refs": [
+              "S1:6",
+              "T1:4"
+            ]
+          },
+          {
+            "claim": "Служебные данные и подробности из сырого ответа не попадают в локальную проекцию.",
+            "refs": [
+              "S1:5",
+              "T1:5"
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 59562
+    }
+  ],
+  "evidence": {
+    "S3:127": {
+      "path": "tools/agent_context.py",
+      "line": 127,
+      "text": "        if not isinstance(ident, str) or not ROUTE_ID.fullmatch(ident) or ident in seen_tasks:"
+    },
+    "T1:1": {
+      "path": "tool:catalog_release_checks",
+      "line": 1,
+      "text": "{\"id\": \"new-route\", \"passed\": true, \"observed\": {\"state\": \"refreshed\", \"title\": \"Updated snapshot\", \"topics\": [\"code\"], \"refresh_error\": null, \"cache_preserved\": false, \"raw_details_absent\": true, \"disk_matches_view\": true}}"
+    },
+    "S3:140": {
+      "path": "tools/agent_context.py",
+      "line": 140,
+      "text": "    if not TASKS.issubset(seen_tasks):"
+    },
+    "T1:4": {
+      "path": "tool:catalog_release_checks",
+      "line": 4,
+      "text": "{\"id\": \"missing-required-route\", \"passed\": true, \"observed\": {\"state\": \"cached\", \"title\": \"Previous snapshot\", \"topics\": [\"code\"], \"refresh_error\": \"ValueError\", \"cache_preserved\": true, \"raw_details_absent\": true, \"disk_matches_view\": true}}"
+    },
+    "S3:119": {
+      "path": "tools/agent_context.py",
+      "line": 119,
+      "text": "        if not isinstance(ident, str) or not PUBLIC_ID.fullmatch(ident) or ident in by_id:"
+    },
+    "T1:5": {
+      "path": "tool:catalog_release_checks",
+      "line": 5,
+      "text": "{\"id\": \"unknown-schema\", \"passed\": true, \"observed\": {\"state\": \"cached\", \"title\": \"Previous snapshot\", \"topics\": [\"code\"], \"refresh_error\": \"ValueError\", \"cache_preserved\": true, \"raw_details_absent\": true, \"disk_matches_view\": true}}"
+    },
+    "S4:253": {
+      "path": "tools/agent_context.py",
+      "line": 253,
+      "text": "            output.write(canonical(snapshot) + b\"\\n\")"
+    },
+    "T1:2": {
+      "path": "tool:catalog_release_checks",
+      "line": 2,
+      "text": "{\"id\": \"timeout\", \"passed\": true, \"observed\": {\"state\": \"cached\", \"title\": \"Previous snapshot\", \"topics\": [\"code\"], \"refresh_error\": \"TimeoutError\", \"cache_preserved\": true, \"raw_details_absent\": true, \"disk_matches_view\": true}}"
+    },
+    "S4:254": {
+      "path": "tools/agent_context.py",
+      "line": 254,
+      "text": "        os.replace(temporary, path)"
+    },
+    "T1:3": {
+      "path": "tool:catalog_release_checks",
+      "line": 3,
+      "text": "{\"id\": \"dangling-reference\", \"passed\": true, \"observed\": {\"state\": \"cached\", \"title\": \"Previous snapshot\", \"topics\": [\"code\"], \"refresh_error\": \"ValueError\", \"cache_preserved\": true, \"raw_details_absent\": true, \"disk_matches_view\": true}}"
+    },
+    "S5:265": {
+      "path": "tools/agent_context.py",
+      "line": 265,
+      "text": "            return sync(CACHE, catalog), \"refreshed\", problems"
+    },
+    "S6:58": {
+      "path": "tools/catalog_release_checks.py",
+      "line": 58,
+      "text": "    extension = upstream(\"Updated snapshot\")"
+    },
+    "S6:59": {
+      "path": "tools/catalog_release_checks.py",
+      "line": 59,
+      "text": "    extension[\"tasks\"].append({\"id\": EXTRA, \"steps\": [{\"resources\": [CARD]}]})"
+    },
+    "S6:60": {
+      "path": "tools/catalog_release_checks.py",
+      "line": 60,
+      "text": "    bad_reference = upstream(\"Invalid snapshot\")"
+    },
+    "S1:4": {
+      "path": "examples/catalog-release/brief.md",
+      "line": 4,
+      "text": "Клиент должен принять корректное добавление, сохранить прежние восемь обязательных маршрутов и обновить видимую карточку."
+    },
+    "S1:6": {
+      "path": "examples/catalog-release/brief.md",
+      "line": 6,
+      "text": "При тайм-ауте, неизвестной версии схемы, отсутствии обязательного маршрута или битой ссылке нужно отдать последнюю целую запись и сохранить прежние байты кэша."
+    },
+    "S1:5": {
+      "path": "examples/catalog-release/brief.md",
+      "line": 5,
+      "text": "Новые идентификаторы маршрутов пока не влияют на локальную классификацию. Служебные описания и подробности из сырого ответа не должны попадать в локальную проекцию."
+    }
+  },
+  "status": "ready_for_review"
+}

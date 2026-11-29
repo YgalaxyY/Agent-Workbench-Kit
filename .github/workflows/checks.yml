@@ -16,4 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -B -X utf8 -m unittest discover -s tests -v
+      - name: Run unit tests
+        run: python -B -X utf8 -m unittest discover -s tests -v
+      - name: Check catalog release
+        run: python -B -X utf8 tools/catalog_release_checks.py
