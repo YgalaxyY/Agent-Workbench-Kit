@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "answer": {
+      "type": "string"
+    },
+    "orders_py": {
+      "type": "string"
+    },
+    "tests_py": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "answer",
+    "orders_py",
+    "tests_py"
+  ]
+}

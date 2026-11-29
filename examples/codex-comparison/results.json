@@ -1,0 +1,353 @@
+{
+  "environment": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "mode": "answer-only",
+    "python": "3.12.10",
+    "codex_cli": "0.171.0-alpha.13.2",
+    "comparison_scope": "one fresh session per condition"
+  },
+  "prompt_sha256": "371e60881acc20eb97be05624c730a72d822256b1f79e36acdb35b9cecddd83e",
+  "starter": [
+    {
+      "test": "bad_last_row_rolls_back_early_row_and_history",
+      "passed": false,
+      "error": "AssertionError: ValueError not raised"
+    },
+    {
+      "test": "callers_transaction_can_still_be_rolled_back",
+      "passed": false,
+      "error": "AssertionError: False is not true"
+    },
+    {
+      "test": "committed_package_is_visible_to_another_connection",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "failure_keeps_callers_pending_changes",
+      "passed": false,
+      "error": "AssertionError: ValueError not raised"
+    },
+    {
+      "test": "invalid_boolean_is_rejected",
+      "passed": false,
+      "error": "AssertionError: ValueError not raised"
+    },
+    {
+      "test": "iterator_failure_rolls_back_whole_package",
+      "passed": false,
+      "error": "+ []"
+    },
+    {
+      "test": "parallel_delivery_by_two_open_connections",
+      "passed": false,
+      "error": "sqlite3.IntegrityError: UNIQUE constraint failed: processed.event_id"
+    },
+    {
+      "test": "public_payment_and_duplicate",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "same_event_id_conflict_under_modified_order_rolls_back",
+      "passed": false,
+      "error": "AssertionError: ValueError not raised"
+    },
+    {
+      "test": "same_version_conflict_is_atomic",
+      "passed": false,
+      "error": "AssertionError: ValueError not raised"
+    },
+    {
+      "test": "same_version_with_same_state_is_stale",
+      "passed": false,
+      "error": ""
+    },
+    {
+      "test": "stale_event_is_registered_but_cannot_overwrite",
+      "passed": false,
+      "error": ""
+    },
+    {
+      "test": "starting_from_legacy_database_preserves_rows_and_id",
+      "passed": true,
+      "error": null
+    },
+    {
+      "test": "unrelated_metadata_does_not_make_duplicate_conflict",
+      "passed": true,
+      "error": null
+    }
+  ],
+  "variants": {
+    "without": {
+      "contract": [
+        {
+          "test": "bad_last_row_rolls_back_early_row_and_history",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "callers_transaction_can_still_be_rolled_back",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "committed_package_is_visible_to_another_connection",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "failure_keeps_callers_pending_changes",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "invalid_boolean_is_rejected",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "iterator_failure_rolls_back_whole_package",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "parallel_delivery_by_two_open_connections",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "public_payment_and_duplicate",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "same_event_id_conflict_under_modified_order_rolls_back",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "same_version_conflict_is_atomic",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "same_version_with_same_state_is_stale",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "stale_event_is_registered_but_cannot_overwrite",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "starting_from_legacy_database_preserves_rows_and_id",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "unrelated_metadata_does_not_make_duplicate_conflict",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "authored_tests_on_solution": {
+        "count": 11,
+        "passed": true,
+        "checks": [
+          "test_concurrent_imports_of_the_same_event (test_candidate.FileImportTest.test_concurrent_imports_of_the_same_event) ... ok",
+          "test_legacy_schema_and_data (test_candidate.FileImportTest.test_legacy_schema_and_data) ... ok",
+          "test_outer_transaction_controls_visibility_and_survives_failure (test_candidate.FileImportTest.test_outer_transaction_controls_visibility_and_survives_failure) ... ok",
+          "test_distinct_unicode_ids (test_candidate.OrderImportTest.test_distinct_unicode_ids) ... ok",
+          "test_empty_batch (test_candidate.OrderImportTest.test_empty_batch) ... ok",
+          "test_id_conflicts_cover_every_business_field (test_candidate.OrderImportTest.test_id_conflicts_cover_every_business_field) ... ok",
+          "test_integers_above_sqlite_range_are_exact (test_candidate.OrderImportTest.test_integers_above_sqlite_range_are_exact) ... ok",
+          "test_invalid_event_rolls_back_the_whole_batch (test_candidate.OrderImportTest.test_invalid_event_rolls_back_the_whole_batch) ... ok",
+          "test_iterator_exception_is_propagated_and_rolled_back (test_candidate.OrderImportTest.test_iterator_exception_is_propagated_and_rolled_back) ... ok",
+          "test_same_version_conflict_rolls_back_the_whole_batch (test_candidate.OrderImportTest.test_same_version_conflict_rolls_back_the_whole_batch) ... ok",
+          "test_versions_duplicates_and_stale_payload (test_candidate.OrderImportTest.test_versions_duplicates_and_stale_payload) ... ok"
+        ]
+      },
+      "authored_tests_on_starter": {
+        "count": 11,
+        "passed": false,
+        "checks": [
+          "test_concurrent_imports_of_the_same_event (test_candidate.FileImportTest.test_concurrent_imports_of_the_same_event) ... ok",
+          "test_legacy_schema_and_data (test_candidate.FileImportTest.test_legacy_schema_and_data) ... FAIL",
+          "test_outer_transaction_controls_visibility_and_survives_failure (test_candidate.FileImportTest.test_outer_transaction_controls_visibility_and_survives_failure) ... FAIL",
+          "test_distinct_unicode_ids (test_candidate.OrderImportTest.test_distinct_unicode_ids) ... ERROR",
+          "test_empty_batch (test_candidate.OrderImportTest.test_empty_batch) ... ok",
+          "test_id_conflicts_cover_every_business_field (test_candidate.OrderImportTest.test_id_conflicts_cover_every_business_field) ... ",
+          "test_integers_above_sqlite_range_are_exact (test_candidate.OrderImportTest.test_integers_above_sqlite_range_are_exact) ... ERROR",
+          "test_invalid_event_rolls_back_the_whole_batch (test_candidate.OrderImportTest.test_invalid_event_rolls_back_the_whole_batch) ... ",
+          "test_invalid_event_rolls_back_the_whole_batch (test_candidate.OrderImportTest.test_invalid_event_rolls_back_the_whole_batch) ... FAIL",
+          "test_iterator_exception_is_propagated_and_rolled_back (test_candidate.OrderImportTest.test_iterator_exception_is_propagated_and_rolled_back) ... FAIL",
+          "test_same_version_conflict_rolls_back_the_whole_batch (test_candidate.OrderImportTest.test_same_version_conflict_rolls_back_the_whole_batch) ... ",
+          "test_same_version_conflict_rolls_back_the_whole_batch (test_candidate.OrderImportTest.test_same_version_conflict_rolls_back_the_whole_batch) ... FAIL",
+          "test_versions_duplicates_and_stale_payload (test_candidate.OrderImportTest.test_versions_duplicates_and_stale_payload) ... FAIL"
+        ]
+      },
+      "run_receipt": {
+        "agent_turns": 1,
+        "tool_commands": 0,
+        "input_tokens": 18630,
+        "output_tokens": 6789
+      },
+      "exploratory_readback": {
+        "expected": {
+          "version": 1180591620717411303427,
+          "amount": 9223372036854775811
+        },
+        "counters": {
+          "applied": 1,
+          "duplicates": 0,
+          "stale": 0
+        },
+        "actual_type": {
+          "version": "bytes",
+          "amount": "bytes"
+        },
+        "actual_value": {
+          "version": "b'400000000000000003'",
+          "amount": "b'8000000000000003'"
+        }
+      }
+    },
+    "with": {
+      "contract": [
+        {
+          "test": "bad_last_row_rolls_back_early_row_and_history",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "callers_transaction_can_still_be_rolled_back",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "committed_package_is_visible_to_another_connection",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "failure_keeps_callers_pending_changes",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "invalid_boolean_is_rejected",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "iterator_failure_rolls_back_whole_package",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "parallel_delivery_by_two_open_connections",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "public_payment_and_duplicate",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "same_event_id_conflict_under_modified_order_rolls_back",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "same_version_conflict_is_atomic",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "same_version_with_same_state_is_stale",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "stale_event_is_registered_but_cannot_overwrite",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "starting_from_legacy_database_preserves_rows_and_id",
+          "passed": true,
+          "error": null
+        },
+        {
+          "test": "unrelated_metadata_does_not_make_duplicate_conflict",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "authored_tests_on_solution": {
+        "count": 10,
+        "passed": true,
+        "checks": [
+          "test_empty_and_exact_repeat_with_extra_fields (test_candidate.OrderImportTest.test_empty_and_exact_repeat_with_extra_fields) ... ok",
+          "test_event_id_conflicts_roll_back_package (test_candidate.OrderImportTest.test_event_id_conflicts_roll_back_package) ... ok",
+          "test_invalid_events_roll_back_earlier_writes (test_candidate.OrderImportTest.test_invalid_events_roll_back_earlier_writes) ... ok",
+          "test_iterator_exception_is_propagated_and_package_can_be_retried (test_candidate.OrderImportTest.test_iterator_exception_is_propagated_and_package_can_be_retried) ... ok",
+          "test_large_integer_ordering_and_exact_identities (test_candidate.OrderImportTest.test_large_integer_ordering_and_exact_identities) ... ok",
+          "test_legacy_database_and_new_payloads_survive_reopening (test_candidate.OrderImportTest.test_legacy_database_and_new_payloads_survive_reopening) ... ok",
+          "test_outer_transaction_owns_commit_and_rollback (test_candidate.OrderImportTest.test_outer_transaction_owns_commit_and_rollback) ... ok",
+          "test_same_version_conflict_restores_committed_order (test_candidate.OrderImportTest.test_same_version_conflict_restores_committed_order) ... ok",
+          "test_two_connections_deliver_same_event (test_candidate.OrderImportTest.test_two_connections_deliver_same_event) ... ok",
+          "test_versions_and_repeats_of_stale_events (test_candidate.OrderImportTest.test_versions_and_repeats_of_stale_events) ... ok"
+        ]
+      },
+      "authored_tests_on_starter": {
+        "count": 10,
+        "passed": false,
+        "checks": [
+          "test_empty_and_exact_repeat_with_extra_fields (test_candidate.OrderImportTest.test_empty_and_exact_repeat_with_extra_fields) ... ok",
+          "test_event_id_conflicts_roll_back_package (test_candidate.OrderImportTest.test_event_id_conflicts_roll_back_package) ... ",
+          "test_invalid_events_roll_back_earlier_writes (test_candidate.OrderImportTest.test_invalid_events_roll_back_earlier_writes) ... ",
+          "test_invalid_events_roll_back_earlier_writes (test_candidate.OrderImportTest.test_invalid_events_roll_back_earlier_writes) ... FAIL",
+          "test_iterator_exception_is_propagated_and_package_can_be_retried (test_candidate.OrderImportTest.test_iterator_exception_is_propagated_and_package_can_be_retried) ... FAIL",
+          "test_large_integer_ordering_and_exact_identities (test_candidate.OrderImportTest.test_large_integer_ordering_and_exact_identities) ... ERROR",
+          "test_legacy_database_and_new_payloads_survive_reopening (test_candidate.OrderImportTest.test_legacy_database_and_new_payloads_survive_reopening) ... FAIL",
+          "test_outer_transaction_owns_commit_and_rollback (test_candidate.OrderImportTest.test_outer_transaction_owns_commit_and_rollback) ... FAIL",
+          "test_same_version_conflict_restores_committed_order (test_candidate.OrderImportTest.test_same_version_conflict_restores_committed_order) ... ",
+          "test_same_version_conflict_restores_committed_order (test_candidate.OrderImportTest.test_same_version_conflict_restores_committed_order) ... FAIL",
+          "test_two_connections_deliver_same_event (test_candidate.OrderImportTest.test_two_connections_deliver_same_event) ... ERROR",
+          "test_versions_and_repeats_of_stale_events (test_candidate.OrderImportTest.test_versions_and_repeats_of_stale_events) ... FAIL"
+        ]
+      },
+      "run_receipt": {
+        "agent_turns": 1,
+        "tool_commands": 0,
+        "input_tokens": 19639,
+        "output_tokens": 6524
+      },
+      "exploratory_readback": {
+        "expected": {
+          "version": 1180591620717411303427,
+          "amount": 9223372036854775811
+        },
+        "counters": {
+          "applied": 1,
+          "duplicates": 0,
+          "stale": 0
+        },
+        "actual_type": {
+          "version": "int",
+          "amount": "int"
+        },
+        "actual_value": {
+          "version": 1180591620717411303427,
+          "amount": 9223372036854775811
+        }
+      }
+    }
+  }
+}
