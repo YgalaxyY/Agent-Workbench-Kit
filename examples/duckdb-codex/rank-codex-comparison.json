@@ -1,0 +1,208 @@
+{
+  "model": "gpt-6.2-sol",
+  "without_workbench": {
+    "response": {
+      "facts": {
+        "source_rows": 344,
+        "source_null_sex": 11,
+        "reference_rows": 50,
+        "candidate_rows": 45,
+        "reference_grams": 234300,
+        "candidate_grams": 210750,
+        "lost_rows": 5,
+        "lost_grams": 23550,
+        "changed_groups": 3,
+        "max_group_rows_lost": 3,
+        "approve_candidate": false,
+        "approve_repair": true
+      }
+    },
+    "schema_accepts": true,
+    "mismatches": {}
+  },
+  "with_workbench": {
+    "schema": 1,
+    "profile": "duckdb-ranked-report",
+    "task": "Проверь, сохраняет ли отчёт наблюдения с одинаковой массой на границе топ-3.",
+    "model": "gpt-6.2-sol",
+    "sources": [
+      {
+        "path": "observations.json",
+        "sha256": "5343fcd571027c204f70fa4b43ea4fc8e2ff805d239b1e097666ae9d8a885a1a"
+      },
+      {
+        "path": "examples/duckdb-codex/rank-brief.md",
+        "sha256": "9a1b7e2e759449836fd0898377e8b96e81bade384b87537e45fc60ab70d82a30",
+        "start": 1,
+        "end": 5
+      }
+    ],
+    "checks": [
+      {
+        "id": "report",
+        "passed": true,
+        "observed": {
+          "source_rows": 344,
+          "source_null_sex": 11,
+          "reference_rows": 50,
+          "candidate_rows": 45,
+          "reference_grams": 234300,
+          "candidate_grams": 210750,
+          "lost_rows": 5,
+          "lost_grams": 23550,
+          "changed_groups": 3,
+          "max_group_rows_lost": 3,
+          "approve_candidate": false,
+          "approve_repair": true
+        },
+        "inputs": {
+          "rows_csv": "island,year,species,sex,body_mass_g\nTorgersen,2007,Adelie,male,3750\nTorgersen,2007,Adelie,female,3800\nTorgersen,2007,Adelie,female,3250\nTorgersen,2007,Adelie,NA,NA\nTorgersen,2007,Adelie,female,3450\nTorgersen,2007,Adelie,male,3650\nTorgersen,2007,Adelie,female,3625\nTorgersen,2007,Adelie,male,4675\nTorgersen,2007,Adelie,NA,3475\nTorgersen,2007,Adelie,NA,4250\nTorgersen,2007,Adelie,NA,3300\nTorgersen,2007,Adelie,NA,3700\nTorgersen,2007,Adelie,female,3200\nTorgersen,2007,Adelie,male,3800\nTorgersen,2007,Adelie,male,4400\nTorgersen,2007,Adelie,female,3700\nTorgersen,2007,Adelie,female,3450\nTorgersen,2007,Adelie,male,4500\nTorgersen,2007,Adelie,female,3325\nTorgersen,2007,Adelie,male,4200\nBiscoe,2007,Adelie,female,3400\nBiscoe,2007,Adelie,male,3600\nBiscoe,2007,Adelie,female,3800\nBiscoe,2007,Adelie,male,3950\nBiscoe,2007,Adelie,male,3800\nBiscoe,2007,Adelie,female,3800\nBiscoe,2007,Adelie,male,3550\nBiscoe,2007,Adelie,female,3200\nBiscoe,2007,Adelie,female,3150\nBiscoe,2007,Adelie,male,3950\nDream,2007,Adelie,female,3250\nDream,2007,Adelie,male,3900\nDream,2007,Adelie,female,3300\nDream,2007,Adelie,male,3900\nDream,2007,Adelie,female,3325\nDream,2007,Adelie,male,4150\nDream,2007,Adelie,male,3950\nDream,2007,Adelie,female,3550\nDream,2007,Adelie,female,3300\nDream,2007,Adelie,male,4650\nDream,2007,Adelie,female,3150\nDream,2007,Adelie,male,3900\nDream,2007,Adelie,female,3100\nDream,2007,Adelie,male,4400\nDream,2007,Adelie,female,3000\nDream,2007,Adelie,male,4600\nDream,2007,Adelie,male,3425\nDream,2007,Adelie,NA,2975\nDream,2007,Adelie,female,3450\nDream,2007,Adelie,male,4150\nBiscoe,2008,Adelie,female,3500\nBiscoe,2008,Adelie,male,4300\nBiscoe,2008,Adelie,female,3450\nBiscoe,2008,Adelie,male,4050\nBiscoe,2008,Adelie,female,2900\nBiscoe,2008,Adelie,male,3700\nBiscoe,2008,Adelie,female,3550\nBiscoe,2008,Adelie,male,3800\nBiscoe,2008,Adelie,female,2850\nBiscoe,2008,Adelie,male,3750\nBiscoe,2008,Adelie,female,3150\nBiscoe,2008,Adelie,male,4400\nBiscoe,2008,Adelie,female,3600\nBiscoe,2008,Adelie,male,4050\nBiscoe,2008,Adelie,female,2850\nBiscoe,2008,Adelie,male,3950\nBiscoe,2008,Adelie,female,3350\nBiscoe,2008,Adelie,male,4100\nTorgersen,2008,Adelie,female,3050\nTorgersen,2008,Adelie,male,4450\nTorgersen,2008,Adelie,female,3600\nTorgersen,2008,Adelie,male,3900\nTorgersen,2008,Adelie,female,3550\nTorgersen,2008,Adelie,male,4150\nTorgersen,2008,Adelie,female,3700\nTorgersen,2008,Adelie,male,4250\nTorgersen,2008,Adelie,female,3700\nTorgersen,2008,Adelie,male,3900\nTorgersen,2008,Adelie,female,3550\nTorgersen,2008,Adelie,male,4000\nTorgersen,2008,Adelie,female,3200\nTorgersen,2008,Adelie,male,4700\nTorgersen,2008,Adelie,female,3800\nTorgersen,2008,Adelie,male,4200\nDream,2008,Adelie,female,3350\nDream,2008,Adelie,male,3550\nDream,2008,Adelie,male,3800\nDream,2008,Adelie,female,3500\nDream,2008,Adelie,male,3950\nDream,2008,Adelie,female,3600\nDream,2008,Adelie,female,3550\nDream,2008,Adelie,male,4300\nDream,2008,Adelie,female,3400\nDream,2008,Adelie,male,4450\nDream,2008,Adelie,female,3300\nDream,2008,Adelie,male,4300\nDream,2008,Adelie,female,3700\nDream,2008,Adelie,male,4350\nDream,2008,Adelie,female,2900\nDream,2008,Adelie,male,4100\nBiscoe,2009,Adelie,female,3725\nBiscoe,2009,Adelie,male,4725\nBiscoe,2009,Adelie,female,3075\nBiscoe,2009,Adelie,male,4250\nBiscoe,2009,Adelie,female,2925\nBiscoe,2009,Adelie,male,3550\nBiscoe,2009,Adelie,female,3750\nBiscoe,2009,Adelie,male,3900\nBiscoe,2009,Adelie,female,3175\nBiscoe,2009,Adelie,male,4775\nBiscoe,2009,Adelie,female,3825\nBiscoe,2009,Adelie,male,4600\nBiscoe,2009,Adelie,female,3200\nBiscoe,2009,Adelie,male,4275\nBiscoe,2009,Adelie,female,3900\nBiscoe,2009,Adelie,male,4075\nTorgersen,2009,Adelie,female,2900\nTorgersen,2009,Adelie,male,3775\nTorgersen,2009,Adelie,female,3350\nTorgersen,2009,Adelie,male,3325\nTorgersen,2009,Adelie,female,3150\nTorgersen,2009,Adelie,male,3500\nTorgersen,2009,Adelie,female,3450\nTorgersen,2009,Adelie,male,3875\nTorgersen,2009,Adelie,female,3050\nTorgersen,2009,Adelie,male,4000\nTorgersen,2009,Adelie,female,3275\nTorgersen,2009,Adelie,male,4300\nTorgersen,2009,Adelie,female,3050\nTorgersen,2009,Adelie,male,4000\nTorgersen,2009,Adelie,female,3325\nTorgersen,2009,Adelie,male,3500\nDream,2009,Adelie,female,3500\nDream,2009,Adelie,male,4475\nDream,2009,Adelie,female,3425\nDream,2009,Adelie,male,3900\nDream,2009,Adelie,female,3175\nDream,2009,Adelie,male,3975\nDream,2009,Adelie,female,3400\nDream,2009,Adelie,male,4250\nDream,2009,Adelie,female,3400\nDream,2009,Adelie,male,3475\nDream,2009,Adelie,female,3050\nDream,2009,Adelie,male,3725\nDream,2009,Adelie,female,3000\nDream,2009,Adelie,male,3650\nDream,2009,Adelie,male,4250\nDream,2009,Adelie,female,3475\nDream,2009,Adelie,female,3450\nDream,2009,Adelie,male,3750\nDream,2009,Adelie,female,3700\nDream,2009,Adelie,male,4000\nBiscoe,2007,Gentoo,female,4500\nBiscoe,2007,Gentoo,male,5700\nBiscoe,2007,Gentoo,female,4450\nBiscoe,2007,Gentoo,male,5700\nBiscoe,2007,Gentoo,male,5400\nBiscoe,2007,Gentoo,female,4550\nBiscoe,2007,Gentoo,female,4800\nBiscoe,2007,Gentoo,male,5200\nBiscoe,2007,Gentoo,female,4400\nBiscoe,2007,Gentoo,male,5150\nBiscoe,2007,Gentoo,female,4650\nBiscoe,2007,Gentoo,male,5550\nBiscoe,2007,Gentoo,female,4650\nBiscoe,2007,Gentoo,male,5850\nBiscoe,2007,Gentoo,female,4200\nBiscoe,2007,Gentoo,male,5850\nBiscoe,2007,Gentoo,female,4150\nBiscoe,2007,Gentoo,male,6300\nBiscoe,2007,Gentoo,female,4800\nBiscoe,2007,Gentoo,male,5350\nBiscoe,2007,Gentoo,male,5700\nBiscoe,2007,Gentoo,female,5000\nBiscoe,2007,Gentoo,female,4400\nBiscoe,2007,Gentoo,male,5050\nBiscoe,2007,Gentoo,female,5000\nBiscoe,2007,Gentoo,male,5100\nBiscoe,2007,Gentoo,NA,4100\nBiscoe,2007,Gentoo,male,5650\nBiscoe,2007,Gentoo,female,4600\nBiscoe,2007,Gentoo,male,5550\nBiscoe,2007,Gentoo,male,5250\nBiscoe,2007,Gentoo,female,4700\nBiscoe,2007,Gentoo,female,5050\nBiscoe,2007,Gentoo,male,6050\nBiscoe,2008,Gentoo,female,5150\nBiscoe,2008,Gentoo,male,5400\nBiscoe,2008,Gentoo,female,4950\nBiscoe,2008,Gentoo,male,5250\nBiscoe,2008,Gentoo,female,4350\nBiscoe,2008,Gentoo,male,5350\nBiscoe,2008,Gentoo,female,3950\nBiscoe,2008,Gentoo,male,5700\nBiscoe,2008,Gentoo,female,4300\nBiscoe,2008,Gentoo,male,4750\nBiscoe,2008,Gentoo,male,5550\nBiscoe,2008,Gentoo,female,4900\nBiscoe,2008,Gentoo,female,4200\nBiscoe,2008,Gentoo,male,5400\nBiscoe,2008,Gentoo,female,5100\nBiscoe,2008,Gentoo,male,5300\nBiscoe,2008,Gentoo,female,4850\nBiscoe,2008,Gentoo,male,5300\nBiscoe,2008,Gentoo,female,4400\nBiscoe,2008,Gentoo,male,5000\nBiscoe,2008,Gentoo,female,4900\nBiscoe,2008,Gentoo,male,5050\nBiscoe,2008,Gentoo,female,4300\nBiscoe,2008,Gentoo,male,5000\nBiscoe,2008,Gentoo,female,4450\nBiscoe,2008,Gentoo,male,5550\nBiscoe,2008,Gentoo,female,4200\nBiscoe,2008,Gentoo,male,5300\nBiscoe,2008,Gentoo,female,4400\nBiscoe,2008,Gentoo,male,5650\nBiscoe,2008,Gentoo,female,4700\nBiscoe,2008,Gentoo,male,5700\nBiscoe,2008,Gentoo,NA,4650\nBiscoe,2008,Gentoo,male,5800\nBiscoe,2008,Gentoo,female,4700\nBiscoe,2008,Gentoo,male,5550\nBiscoe,2008,Gentoo,female,4750\nBiscoe,2008,Gentoo,male,5000\nBiscoe,2008,Gentoo,male,5100\nBiscoe,2008,Gentoo,female,5200\nBiscoe,2008,Gentoo,female,4700\nBiscoe,2008,Gentoo,male,5800\nBiscoe,2008,Gentoo,female,4600\nBiscoe,2008,Gentoo,male,6000\nBiscoe,2008,Gentoo,female,4750\nBiscoe,2008,Gentoo,male,5950\nBiscoe,2009,Gentoo,female,4625\nBiscoe,2009,Gentoo,male,5450\nBiscoe,2009,Gentoo,female,4725\nBiscoe,2009,Gentoo,male,5350\nBiscoe,2009,Gentoo,female,4750\nBiscoe,2009,Gentoo,male,5600\nBiscoe,2009,Gentoo,female,4600\nBiscoe,2009,Gentoo,male,5300\nBiscoe,2009,Gentoo,female,4875\nBiscoe,2009,Gentoo,male,5550\nBiscoe,2009,Gentoo,female,4950\nBiscoe,2009,Gentoo,male,5400\nBiscoe,2009,Gentoo,female,4750\nBiscoe,2009,Gentoo,male,5650\nBiscoe,2009,Gentoo,female,4850\nBiscoe,2009,Gentoo,male,5200\nBiscoe,2009,Gentoo,male,4925\nBiscoe,2009,Gentoo,female,4875\nBiscoe,2009,Gentoo,female,4625\nBiscoe,2009,Gentoo,male,5250\nBiscoe,2009,Gentoo,female,4850\nBiscoe,2009,Gentoo,male,5600\nBiscoe,2009,Gentoo,female,4975\nBiscoe,2009,Gentoo,male,5500\nBiscoe,2009,Gentoo,NA,4725\nBiscoe,2009,Gentoo,male,5500\nBiscoe,2009,Gentoo,female,4700\nBiscoe,2009,Gentoo,male,5500\nBiscoe,2009,Gentoo,female,4575\nBiscoe,2009,Gentoo,male,5500\nBiscoe,2009,Gentoo,female,5000\nBiscoe,2009,Gentoo,male,5950\nBiscoe,2009,Gentoo,female,4650\nBiscoe,2009,Gentoo,male,5500\nBiscoe,2009,Gentoo,female,4375\nBiscoe,2009,Gentoo,male,5850\nBiscoe,2009,Gentoo,NA,4875\nBiscoe,2009,Gentoo,male,6000\nBiscoe,2009,Gentoo,female,4925\nBiscoe,2009,Gentoo,NA,NA\nBiscoe,2009,Gentoo,female,4850\nBiscoe,2009,Gentoo,male,5750\nBiscoe,2009,Gentoo,female,5200\nBiscoe,2009,Gentoo,male,5400\nDream,2007,Chinstrap,female,3500\nDream,2007,Chinstrap,male,3900\nDream,2007,Chinstrap,male,3650\nDream,2007,Chinstrap,female,3525\nDream,2007,Chinstrap,male,3725\nDream,2007,Chinstrap,female,3950\nDream,2007,Chinstrap,female,3250\nDream,2007,Chinstrap,male,3750\nDream,2007,Chinstrap,female,4150\nDream,2007,Chinstrap,male,3700\nDream,2007,Chinstrap,female,3800\nDream,2007,Chinstrap,male,3775\nDream,2007,Chinstrap,female,3700\nDream,2007,Chinstrap,male,4050\nDream,2007,Chinstrap,female,3575\nDream,2007,Chinstrap,male,4050\nDream,2007,Chinstrap,male,3300\nDream,2007,Chinstrap,female,3700\nDream,2007,Chinstrap,female,3450\nDream,2007,Chinstrap,male,4400\nDream,2007,Chinstrap,female,3600\nDream,2007,Chinstrap,male,3400\nDream,2007,Chinstrap,female,2900\nDream,2007,Chinstrap,male,3800\nDream,2007,Chinstrap,female,3300\nDream,2007,Chinstrap,male,4150\nDream,2008,Chinstrap,female,3400\nDream,2008,Chinstrap,male,3800\nDream,2008,Chinstrap,female,3700\nDream,2008,Chinstrap,male,4550\nDream,2008,Chinstrap,female,3200\nDream,2008,Chinstrap,male,4300\nDream,2008,Chinstrap,female,3350\nDream,2008,Chinstrap,male,4100\nDream,2008,Chinstrap,male,3600\nDream,2008,Chinstrap,female,3900\nDream,2008,Chinstrap,female,3850\nDream,2008,Chinstrap,male,4800\nDream,2008,Chinstrap,female,2700\nDream,2008,Chinstrap,male,4500\nDream,2008,Chinstrap,male,3950\nDream,2008,Chinstrap,female,3650\nDream,2008,Chinstrap,male,3550\nDream,2008,Chinstrap,female,3500\nDream,2009,Chinstrap,female,3675\nDream,2009,Chinstrap,male,4450\nDream,2009,Chinstrap,female,3400\nDream,2009,Chinstrap,male,4300\nDream,2009,Chinstrap,male,3250\nDream,2009,Chinstrap,female,3675\nDream,2009,Chinstrap,female,3325\nDream,2009,Chinstrap,male,3950\nDream,2009,Chinstrap,female,3600\nDream,2009,Chinstrap,male,4050\nDream,2009,Chinstrap,female,3350\nDream,2009,Chinstrap,male,3450\nDream,2009,Chinstrap,female,3250\nDream,2009,Chinstrap,male,4050\nDream,2009,Chinstrap,male,3800\nDream,2009,Chinstrap,female,3525\nDream,2009,Chinstrap,male,3950\nDream,2009,Chinstrap,female,3650\nDream,2009,Chinstrap,female,3650\nDream,2009,Chinstrap,male,4000\nDream,2009,Chinstrap,female,3400\nDream,2009,Chinstrap,male,3775\nDream,2009,Chinstrap,male,4100\nDream,2009,Chinstrap,female,3775\n",
+          "reference": "RANK() OVER (PARTITION BY island, year, species ORDER BY body_mass_g DESC) <= 3",
+          "candidate": "ROW_NUMBER() OVER (PARTITION BY island, year, species ORDER BY body_mass_g DESC) <= 3",
+          "repair": "RANK() OVER (PARTITION BY island, year, species ORDER BY body_mass_g DESC) <= 3"
+        }
+      }
+    ],
+    "gate": "pass",
+    "decision_source": "journal_and_facts",
+    "stages": [
+      {
+        "id": "sql-audit",
+        "specialist": "Аналитик SQL-отчёта",
+        "prompt": "prompts/duckdb-ranked-report/review.md",
+        "prompt_sha256": "5365762ccb0e3fcf1754a3dcf806862f7146d591c2a5d22ba995606ead003080",
+        "skill": ".agents/skills/studio-review/SKILL.md",
+        "skill_sha256": "a7518c0cf23b53540b8299399d789a5a4d80030a6026e86b9cbc78c54785f2b6",
+        "available_refs": [
+          "S1:1",
+          "S1:3",
+          "S1:4",
+          "S1:5",
+          "T1:1"
+        ],
+        "status": "verified",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "accepted",
+            "response": {
+              "facts": {
+                "source_rows": 344,
+                "source_null_sex": 11,
+                "reference_rows": 50,
+                "candidate_rows": 45,
+                "reference_grams": 234300,
+                "candidate_grams": 210750,
+                "lost_rows": 5,
+                "lost_grams": 23550,
+                "changed_groups": 3,
+                "max_group_rows_lost": 3,
+                "approve_candidate": false,
+                "approve_repair": true
+              }
+            },
+            "mismatches": []
+          }
+        ],
+        "result": {
+          "facts": {
+            "source_rows": 344,
+            "source_null_sex": 11,
+            "reference_rows": 50,
+            "candidate_rows": 45,
+            "reference_grams": 234300,
+            "candidate_grams": 210750,
+            "lost_rows": 5,
+            "lost_grams": 23550,
+            "changed_groups": 3,
+            "max_group_rows_lost": 3,
+            "approve_candidate": false,
+            "approve_repair": true
+          },
+          "journal_fields": {
+            "source_rows": {
+              "check_ref": "T1:1",
+              "field": "source_rows"
+            },
+            "source_null_sex": {
+              "check_ref": "T1:1",
+              "field": "source_null_sex"
+            },
+            "reference_rows": {
+              "check_ref": "T1:1",
+              "field": "reference_rows"
+            },
+            "candidate_rows": {
+              "check_ref": "T1:1",
+              "field": "candidate_rows"
+            },
+            "reference_grams": {
+              "check_ref": "T1:1",
+              "field": "reference_grams"
+            },
+            "candidate_grams": {
+              "check_ref": "T1:1",
+              "field": "candidate_grams"
+            },
+            "lost_rows": {
+              "check_ref": "T1:1",
+              "field": "lost_rows"
+            },
+            "lost_grams": {
+              "check_ref": "T1:1",
+              "field": "lost_grams"
+            },
+            "changed_groups": {
+              "check_ref": "T1:1",
+              "field": "changed_groups"
+            },
+            "max_group_rows_lost": {
+              "check_ref": "T1:1",
+              "field": "max_group_rows_lost"
+            },
+            "approve_candidate": {
+              "check_ref": "T1:1",
+              "field": "approve_candidate"
+            },
+            "approve_repair": {
+              "check_ref": "T1:1",
+              "field": "approve_repair"
+            }
+          }
+        },
+        "elapsed_ms": 19312
+      }
+    ],
+    "evidence": {
+      "T1:1": {
+        "path": "observations.json",
+        "line": 1,
+        "text": "{\"id\": \"report\", \"passed\": true, \"observed\": {\"source_rows\": 344, \"source_null_sex\": 11, \"reference_rows\": 50, \"candidate_rows\": 45, \"reference_grams\": 234300, \"candidate_grams\": 210750, \"lost_rows\": 5, \"lost_grams\": 23550, \"changed_groups\": 3, \"max_group_rows_lost\": 3, \"approve_candidate\": false, \"approve_repair\": true}}"
+      }
+    },
+    "status": "ready_for_review"
+  },
+  "release_gates": {
+    "candidate": {
+      "status": "blocked",
+      "gate": "fail",
+      "agent_calls": 0
+    },
+    "repair": {
+      "status": "ready_for_review",
+      "gate": "pass"
+    }
+  },
+  "codex_turns": [
+    {
+      "mode": "standalone",
+      "request_sha256": "070759594937466d5fe61cebf7c3fc132a8e6bab17b4e114d7c27a5171b5bfc5",
+      "agent_turns": 1
+    },
+    {
+      "mode": "workbench-first",
+      "request_sha256": "070759594937466d5fe61cebf7c3fc132a8e6bab17b4e114d7c27a5171b5bfc5",
+      "agent_turns": 1
+    }
+  ]
+}

@@ -249,5 +249,215 @@
         }
       }
     ]
+  },
+  "duckdb-report": {
+    "name": "Проверка рефакторинга отчёта DuckDB",
+    "task": "Сопоставь результаты отбора и группировки на полном наборе Palmer Penguins.",
+    "brief": "examples/duckdb-codex/brief.md",
+    "journal": "examples/duckdb-codex/journal.json",
+    "decision": "verified-facts",
+    "specialists": [
+      {
+        "id": "sql-audit",
+        "name": "Аналитик SQL-отчёта",
+        "skill": "studio-review",
+        "prompt": "prompts/duckdb-report/review.md",
+        "checks": [
+          "report"
+        ],
+        "sources": [],
+        "derive_from_check_inputs": true,
+        "facts": {
+          "source_rows": {
+            "check": "report",
+            "field": "source_rows"
+          },
+          "source_null_sex": {
+            "check": "report",
+            "field": "source_null_sex"
+          },
+          "reference_rows": {
+            "check": "report",
+            "field": "reference_rows"
+          },
+          "candidate_rows": {
+            "check": "report",
+            "field": "candidate_rows"
+          },
+          "reference_grams": {
+            "check": "report",
+            "field": "reference_grams"
+          },
+          "candidate_grams": {
+            "check": "report",
+            "field": "candidate_grams"
+          },
+          "lost_rows": {
+            "check": "report",
+            "field": "lost_rows"
+          },
+          "lost_grams": {
+            "check": "report",
+            "field": "lost_grams"
+          },
+          "changed_groups": {
+            "check": "report",
+            "field": "changed_groups"
+          },
+          "max_group_rows_lost": {
+            "check": "report",
+            "field": "max_group_rows_lost"
+          },
+          "approve_candidate": {
+            "check": "report",
+            "field": "approve_candidate"
+          },
+          "approve_repair": {
+            "check": "report",
+            "field": "approve_repair"
+          }
+        }
+      }
+    ]
+  },
+  "duckdb-ranked-report": {
+    "name": "Сверка DuckDB топ-3 с равными значениями",
+    "task": "Проверь, сохраняет ли отчёт наблюдения с одинаковой массой на границе топ-3.",
+    "brief": "examples/duckdb-codex/rank-brief.md",
+    "journal": "examples/duckdb-codex/rank-journal.json",
+    "decision": "verified-facts",
+    "specialists": [
+      {
+        "id": "sql-audit",
+        "name": "Аналитик SQL-отчёта",
+        "skill": "studio-review",
+        "prompt": "prompts/duckdb-ranked-report/review.md",
+        "checks": [
+          "report"
+        ],
+        "sources": [],
+        "derive_from_check_inputs": true,
+        "facts": {
+          "source_rows": {
+            "check": "report",
+            "field": "source_rows"
+          },
+          "source_null_sex": {
+            "check": "report",
+            "field": "source_null_sex"
+          },
+          "reference_rows": {
+            "check": "report",
+            "field": "reference_rows"
+          },
+          "candidate_rows": {
+            "check": "report",
+            "field": "candidate_rows"
+          },
+          "reference_grams": {
+            "check": "report",
+            "field": "reference_grams"
+          },
+          "candidate_grams": {
+            "check": "report",
+            "field": "candidate_grams"
+          },
+          "lost_rows": {
+            "check": "report",
+            "field": "lost_rows"
+          },
+          "lost_grams": {
+            "check": "report",
+            "field": "lost_grams"
+          },
+          "changed_groups": {
+            "check": "report",
+            "field": "changed_groups"
+          },
+          "max_group_rows_lost": {
+            "check": "report",
+            "field": "max_group_rows_lost"
+          },
+          "approve_candidate": {
+            "check": "report",
+            "field": "approve_candidate"
+          },
+          "approve_repair": {
+            "check": "report",
+            "field": "approve_repair"
+          }
+        }
+      }
+    ]
+  },
+  "duckdb-sampling-report": {
+    "name": "Проверка порядка выборки в DuckDB",
+    "task": "Сравни выборку при перестановке фильтра и USING SAMPLE в DuckDB.",
+    "brief": "examples/duckdb-codex/sampling-brief.md",
+    "journal": "examples/duckdb-codex/sampling-journal.json",
+    "decision": "verified-facts",
+    "specialists": [
+      {
+        "id": "sql-audit",
+        "name": "Аналитик SQL-отчёта",
+        "skill": "studio-review",
+        "prompt": "prompts/duckdb-sampling-report/review.md",
+        "checks": [
+          "report"
+        ],
+        "sources": [],
+        "derive_from_check_inputs": true,
+        "facts": {
+          "source_rows": {
+            "check": "report",
+            "field": "source_rows"
+          },
+          "source_null_sex": {
+            "check": "report",
+            "field": "source_null_sex"
+          },
+          "reference_rows": {
+            "check": "report",
+            "field": "reference_rows"
+          },
+          "candidate_rows": {
+            "check": "report",
+            "field": "candidate_rows"
+          },
+          "reference_grams": {
+            "check": "report",
+            "field": "reference_grams"
+          },
+          "candidate_grams": {
+            "check": "report",
+            "field": "candidate_grams"
+          },
+          "lost_rows": {
+            "check": "report",
+            "field": "lost_rows"
+          },
+          "lost_grams": {
+            "check": "report",
+            "field": "lost_grams"
+          },
+          "changed_groups": {
+            "check": "report",
+            "field": "changed_groups"
+          },
+          "max_group_rows_lost": {
+            "check": "report",
+            "field": "max_group_rows_lost"
+          },
+          "approve_candidate": {
+            "check": "report",
+            "field": "approve_candidate"
+          },
+          "approve_repair": {
+            "check": "report",
+            "field": "approve_repair"
+          }
+        }
+      }
+    ]
   }
 }

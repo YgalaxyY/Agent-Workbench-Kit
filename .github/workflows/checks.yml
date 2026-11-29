@@ -35,3 +35,25 @@ jobs:
         env:
           WORKBENCH_TYPER_PROBE: ${{ runner.temp }}/typer-probe.json
         run: python -B -X utf8 -m unittest discover -s tests -p test_typer_codex.py -v
+
+  duckdb-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned DuckDB build
+        run: 'python -m pip install --only-binary :all: duckdb==1.2.2'
+      - name: Recalculate the report with actual DuckDB
+        run: |
+          python -B -X utf8 examples/duckdb-codex/compare.py --measurements "$RUNNER_TEMP/duckdb-measurements.json"
+          python -B -X utf8 examples/duckdb-codex/compare.py --case rank-ties --measurements "$RUNNER_TEMP/duckdb-rank.json"
+          python -B -X utf8 examples/duckdb-codex/compare.py --case sampling-order --measurements "$RUNNER_TEMP/duckdb-sampling.json"
+      - name: Compare the recomputed SQL results and replay the published audit
+        env:
+          WORKBENCH_DUCKDB_MEASUREMENTS: ${{ runner.temp }}/duckdb-measurements.json
+          WORKBENCH_DUCKDB_RANK_MEASUREMENTS: ${{ runner.temp }}/duckdb-rank.json
+          WORKBENCH_DUCKDB_SAMPLE_MEASUREMENTS: ${{ runner.temp }}/duckdb-sampling.json
+        run: python -B -X utf8 -m unittest discover -s tests -p test_duckdb_codex.py -v
