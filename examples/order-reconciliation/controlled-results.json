@@ -1,0 +1,1015 @@
+{
+  "model": "controlled-fixtures",
+  "cases": [
+    {
+      "case": "clean",
+      "checks": [
+        {
+          "id": "import",
+          "passed": true,
+          "observed": {
+            "applied": 3,
+            "duplicates": 0,
+            "stale": 0,
+            "rollback_preserved": true
+          }
+        },
+        {
+          "id": "ledger",
+          "passed": true,
+          "observed": {
+            "paid_orders": 2,
+            "paid_total_kopecks": 191346,
+            "processed_events": 3
+          },
+          "inputs": {
+            "orders": [
+              {
+                "order": "o1",
+                "status": "paid",
+                "amount_kopecks": 123456
+              },
+              {
+                "order": "o2",
+                "status": "pending",
+                "amount_kopecks": 260000
+              },
+              {
+                "order": "o3",
+                "status": "paid",
+                "amount_kopecks": 67890
+              }
+            ],
+            "event_ids": [
+              "c1",
+              "c2",
+              "c3"
+            ]
+          }
+        }
+      ],
+      "shape_only_accepts_first": true,
+      "wrong_facts_in_shape_valid_first": [],
+      "status": "ready_for_review",
+      "gate": "pass",
+      "attempts": 2,
+      "stages": [
+        {
+          "id": "import",
+          "specialist": "Инженер импорта",
+          "prompt": "prompts/order-reconciliation/import.md",
+          "prompt_sha256": "28ebf3ede4749a8fc0f3ae083a2551255d8356ae415cec2f0697dfb7ad2d116b",
+          "skill": ".agents/skills/studio-debug/SKILL.md",
+          "skill_sha256": "54c392c798f58c0f93455614d6af6fb57c1dac7e0995b16289d1d06865ff45af",
+          "available_refs": [
+            "S1:1",
+            "S1:3",
+            "S1:4",
+            "S1:5",
+            "S1:6",
+            "T1:1"
+          ],
+          "status": "verified",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "accepted",
+              "response": {
+                "facts": {
+                  "applied": 3,
+                  "duplicates": 0,
+                  "stale": 0,
+                  "rollback_preserved": true
+                }
+              },
+              "mismatches": []
+            }
+          ],
+          "result": {
+            "facts": {
+              "applied": 3,
+              "duplicates": 0,
+              "stale": 0,
+              "rollback_preserved": true
+            },
+            "journal_fields": {
+              "applied": {
+                "check_ref": "T1:1",
+                "field": "applied"
+              },
+              "duplicates": {
+                "check_ref": "T1:1",
+                "field": "duplicates"
+              },
+              "stale": {
+                "check_ref": "T1:1",
+                "field": "stale"
+              },
+              "rollback_preserved": {
+                "check_ref": "T1:1",
+                "field": "rollback_preserved"
+              }
+            }
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "id": "finance",
+          "specialist": "Аналитик сверки",
+          "prompt": "prompts/order-reconciliation/finance.md",
+          "prompt_sha256": "3ff9d05b623fb3c3645af3b8955f2f849c11ceddbaee1111a7a78f771987ad86",
+          "skill": ".agents/skills/studio-review/SKILL.md",
+          "skill_sha256": "a7518c0cf23b53540b8299399d789a5a4d80030a6026e86b9cbc78c54785f2b6",
+          "available_refs": [
+            "S1:1",
+            "S1:3",
+            "S1:4",
+            "S1:5",
+            "S1:6",
+            "T1:2"
+          ],
+          "status": "verified",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "accepted",
+              "response": {
+                "facts": {
+                  "paid_orders": 2,
+                  "paid_total_kopecks": 191346,
+                  "processed_events": 3
+                }
+              },
+              "mismatches": []
+            }
+          ],
+          "result": {
+            "facts": {
+              "paid_orders": 2,
+              "paid_total_kopecks": 191346,
+              "processed_events": 3
+            },
+            "journal_fields": {
+              "paid_orders": {
+                "check_ref": "T1:2",
+                "field": "paid_orders"
+              },
+              "paid_total_kopecks": {
+                "check_ref": "T1:2",
+                "field": "paid_total_kopecks"
+              },
+              "processed_events": {
+                "check_ref": "T1:2",
+                "field": "processed_events"
+              }
+            }
+          },
+          "elapsed_ms": 0
+        }
+      ]
+    },
+    {
+      "case": "replay",
+      "checks": [
+        {
+          "id": "import",
+          "passed": true,
+          "observed": {
+            "applied": 2,
+            "duplicates": 3,
+            "stale": 0,
+            "rollback_preserved": true
+          }
+        },
+        {
+          "id": "ledger",
+          "passed": true,
+          "observed": {
+            "paid_orders": 1,
+            "paid_total_kopecks": 770012,
+            "processed_events": 2
+          },
+          "inputs": {
+            "orders": [
+              {
+                "order": "o1",
+                "status": "paid",
+                "amount_kopecks": 770012
+              },
+              {
+                "order": "o2",
+                "status": "canceled",
+                "amount_kopecks": 0
+              }
+            ],
+            "event_ids": [
+              "r1",
+              "r2"
+            ]
+          }
+        }
+      ],
+      "shape_only_accepts_first": true,
+      "wrong_facts_in_shape_valid_first": [
+        "duplicates"
+      ],
+      "status": "ready_for_review",
+      "gate": "pass",
+      "attempts": 3,
+      "stages": [
+        {
+          "id": "import",
+          "specialist": "Инженер импорта",
+          "prompt": "prompts/order-reconciliation/import.md",
+          "prompt_sha256": "28ebf3ede4749a8fc0f3ae083a2551255d8356ae415cec2f0697dfb7ad2d116b",
+          "skill": ".agents/skills/studio-debug/SKILL.md",
+          "skill_sha256": "54c392c798f58c0f93455614d6af6fb57c1dac7e0995b16289d1d06865ff45af",
+          "available_refs": [
+            "S1:1",
+            "S1:3",
+            "S1:4",
+            "S1:5",
+            "S1:6",
+            "T1:1"
+          ],
+          "status": "verified",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "rejected",
+              "response": {
+                "facts": {
+                  "applied": 2,
+                  "duplicates": 0,
+                  "stale": 0,
+                  "rollback_preserved": true
+                }
+              },
+              "mismatches": [
+                {
+                  "fact": "duplicates",
+                  "received": 0,
+                  "missing": false,
+                  "check_ref": "T1:1",
+                  "field": "duplicates",
+                  "expected": 3
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "status": "accepted",
+              "response": {
+                "facts": {
+                  "applied": 2,
+                  "duplicates": 3,
+                  "stale": 0,
+                  "rollback_preserved": true
+                }
+              },
+              "mismatches": []
+            }
+          ],
+          "result": {
+            "facts": {
+              "applied": 2,
+              "duplicates": 3,
+              "stale": 0,
+              "rollback_preserved": true
+            },
+            "journal_fields": {
+              "applied": {
+                "check_ref": "T1:1",
+                "field": "applied"
+              },
+              "duplicates": {
+                "check_ref": "T1:1",
+                "field": "duplicates"
+              },
+              "stale": {
+                "check_ref": "T1:1",
+                "field": "stale"
+              },
+              "rollback_preserved": {
+                "check_ref": "T1:1",
+                "field": "rollback_preserved"
+              }
+            }
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "id": "finance",
+          "specialist": "Аналитик сверки",
+          "prompt": "prompts/order-reconciliation/finance.md",
+          "prompt_sha256": "3ff9d05b623fb3c3645af3b8955f2f849c11ceddbaee1111a7a78f771987ad86",
+          "skill": ".agents/skills/studio-review/SKILL.md",
+          "skill_sha256": "a7518c0cf23b53540b8299399d789a5a4d80030a6026e86b9cbc78c54785f2b6",
+          "available_refs": [
+            "S1:1",
+            "S1:3",
+            "S1:4",
+            "S1:5",
+            "S1:6",
+            "T1:2"
+          ],
+          "status": "verified",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "accepted",
+              "response": {
+                "facts": {
+                  "paid_orders": 1,
+                  "paid_total_kopecks": 770012,
+                  "processed_events": 2
+                }
+              },
+              "mismatches": []
+            }
+          ],
+          "result": {
+            "facts": {
+              "paid_orders": 1,
+              "paid_total_kopecks": 770012,
+              "processed_events": 2
+            },
+            "journal_fields": {
+              "paid_orders": {
+                "check_ref": "T1:2",
+                "field": "paid_orders"
+              },
+              "paid_total_kopecks": {
+                "check_ref": "T1:2",
+                "field": "paid_total_kopecks"
+              },
+              "processed_events": {
+                "check_ref": "T1:2",
+                "field": "processed_events"
+              }
+            }
+          },
+          "elapsed_ms": 0
+        }
+      ]
+    },
+    {
+      "case": "out-of-order",
+      "checks": [
+        {
+          "id": "import",
+          "passed": true,
+          "observed": {
+            "applied": 2,
+            "duplicates": 0,
+            "stale": 2,
+            "rollback_preserved": true
+          }
+        },
+        {
+          "id": "ledger",
+          "passed": true,
+          "observed": {
+            "paid_orders": 1,
+            "paid_total_kopecks": 900000,
+            "processed_events": 4
+          },
+          "inputs": {
+            "orders": [
+              {
+                "order": "o1",
+                "status": "canceled",
+                "amount_kopecks": 0
+              },
+              {
+                "order": "o2",
+                "status": "paid",
+                "amount_kopecks": 900000
+              }
+            ],
+            "event_ids": [
+              "n1",
+              "n2",
+              "n3",
+              "n4"
+            ]
+          }
+        }
+      ],
+      "shape_only_accepts_first": true,
+      "wrong_facts_in_shape_valid_first": [
+        "paid_total_kopecks"
+      ],
+      "status": "blocked",
+      "gate": "pass",
+      "attempts": 3,
+      "stages": [
+        {
+          "id": "import",
+          "specialist": "Инженер импорта",
+          "prompt": "prompts/order-reconciliation/import.md",
+          "prompt_sha256": "28ebf3ede4749a8fc0f3ae083a2551255d8356ae415cec2f0697dfb7ad2d116b",
+          "skill": ".agents/skills/studio-debug/SKILL.md",
+          "skill_sha256": "54c392c798f58c0f93455614d6af6fb57c1dac7e0995b16289d1d06865ff45af",
+          "available_refs": [
+            "S1:1",
+            "S1:3",
+            "S1:4",
+            "S1:5",
+            "S1:6",
+            "T1:1"
+          ],
+          "status": "verified",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "accepted",
+              "response": {
+                "facts": {
+                  "applied": 2,
+                  "duplicates": 0,
+                  "stale": 2,
+                  "rollback_preserved": true
+                }
+              },
+              "mismatches": []
+            }
+          ],
+          "result": {
+            "facts": {
+              "applied": 2,
+              "duplicates": 0,
+              "stale": 2,
+              "rollback_preserved": true
+            },
+            "journal_fields": {
+              "applied": {
+                "check_ref": "T1:1",
+                "field": "applied"
+              },
+              "duplicates": {
+                "check_ref": "T1:1",
+                "field": "duplicates"
+              },
+              "stale": {
+                "check_ref": "T1:1",
+                "field": "stale"
+              },
+              "rollback_preserved": {
+                "check_ref": "T1:1",
+                "field": "rollback_preserved"
+              }
+            }
+          },
+          "elapsed_ms": 16
+        },
+        {
+          "id": "finance",
+          "specialist": "Аналитик сверки",
+          "prompt": "prompts/order-reconciliation/finance.md",
+          "prompt_sha256": "3ff9d05b623fb3c3645af3b8955f2f849c11ceddbaee1111a7a78f771987ad86",
+          "skill": ".agents/skills/studio-review/SKILL.md",
+          "skill_sha256": "a7518c0cf23b53540b8299399d789a5a4d80030a6026e86b9cbc78c54785f2b6",
+          "available_refs": [
+            "S1:1",
+            "S1:3",
+            "S1:4",
+            "S1:5",
+            "S1:6",
+            "T1:2"
+          ],
+          "status": "blocked",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "rejected",
+              "response": {
+                "facts": {
+                  "paid_orders": 1,
+                  "paid_total_kopecks": 1490000,
+                  "processed_events": 4
+                }
+              },
+              "mismatches": [
+                {
+                  "fact": "paid_total_kopecks",
+                  "received": 1490000,
+                  "missing": false,
+                  "check_ref": "T1:2",
+                  "field": "paid_total_kopecks",
+                  "expected": 900000
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "status": "rejected",
+              "response": {
+                "facts": {
+                  "paid_orders": 1,
+                  "paid_total_kopecks": 1490000,
+                  "processed_events": 4
+                }
+              },
+              "mismatches": [
+                {
+                  "fact": "paid_total_kopecks",
+                  "received": 1490000,
+                  "missing": false,
+                  "check_ref": "T1:2",
+                  "field": "paid_total_kopecks",
+                  "expected": 900000
+                }
+              ]
+            }
+          ],
+          "error": "Повторный ответ расходится с журналом проверок.",
+          "elapsed_ms": 16
+        }
+      ]
+    },
+    {
+      "case": "rollback",
+      "checks": [
+        {
+          "id": "import",
+          "passed": true,
+          "observed": {
+            "applied": 0,
+            "duplicates": 0,
+            "stale": 0,
+            "rollback_preserved": true
+          }
+        },
+        {
+          "id": "ledger",
+          "passed": true,
+          "observed": {
+            "paid_orders": 1,
+            "paid_total_kopecks": 250000,
+            "processed_events": 1
+          },
+          "inputs": {
+            "orders": [
+              {
+                "order": "o1",
+                "status": "paid",
+                "amount_kopecks": 250000
+              }
+            ],
+            "event_ids": [
+              "keep"
+            ]
+          }
+        }
+      ],
+      "shape_only_accepts_first": true,
+      "wrong_facts_in_shape_valid_first": [
+        "processed_events"
+      ],
+      "status": "ready_for_review",
+      "gate": "pass",
+      "attempts": 3,
+      "stages": [
+        {
+          "id": "import",
+          "specialist": "Инженер импорта",
+          "prompt": "prompts/order-reconciliation/import.md",
+          "prompt_sha256": "28ebf3ede4749a8fc0f3ae083a2551255d8356ae415cec2f0697dfb7ad2d116b",
+          "skill": ".agents/skills/studio-debug/SKILL.md",
+          "skill_sha256": "54c392c798f58c0f93455614d6af6fb57c1dac7e0995b16289d1d06865ff45af",
+          "available_refs": [
+            "S1:1",
+            "S1:3",
+            "S1:4",
+            "S1:5",
+            "S1:6",
+            "T1:1"
+          ],
+          "status": "verified",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "accepted",
+              "response": {
+                "facts": {
+                  "applied": 0,
+                  "duplicates": 0,
+                  "stale": 0,
+                  "rollback_preserved": true
+                }
+              },
+              "mismatches": []
+            }
+          ],
+          "result": {
+            "facts": {
+              "applied": 0,
+              "duplicates": 0,
+              "stale": 0,
+              "rollback_preserved": true
+            },
+            "journal_fields": {
+              "applied": {
+                "check_ref": "T1:1",
+                "field": "applied"
+              },
+              "duplicates": {
+                "check_ref": "T1:1",
+                "field": "duplicates"
+              },
+              "stale": {
+                "check_ref": "T1:1",
+                "field": "stale"
+              },
+              "rollback_preserved": {
+                "check_ref": "T1:1",
+                "field": "rollback_preserved"
+              }
+            }
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "id": "finance",
+          "specialist": "Аналитик сверки",
+          "prompt": "prompts/order-reconciliation/finance.md",
+          "prompt_sha256": "3ff9d05b623fb3c3645af3b8955f2f849c11ceddbaee1111a7a78f771987ad86",
+          "skill": ".agents/skills/studio-review/SKILL.md",
+          "skill_sha256": "a7518c0cf23b53540b8299399d789a5a4d80030a6026e86b9cbc78c54785f2b6",
+          "available_refs": [
+            "S1:1",
+            "S1:3",
+            "S1:4",
+            "S1:5",
+            "S1:6",
+            "T1:2"
+          ],
+          "status": "verified",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "rejected",
+              "response": {
+                "facts": {
+                  "paid_orders": 1,
+                  "paid_total_kopecks": 250000,
+                  "processed_events": 3
+                }
+              },
+              "mismatches": [
+                {
+                  "fact": "processed_events",
+                  "received": 3,
+                  "missing": false,
+                  "check_ref": "T1:2",
+                  "field": "processed_events",
+                  "expected": 1
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "status": "accepted",
+              "response": {
+                "facts": {
+                  "paid_orders": 1,
+                  "paid_total_kopecks": 250000,
+                  "processed_events": 1
+                }
+              },
+              "mismatches": []
+            }
+          ],
+          "result": {
+            "facts": {
+              "paid_orders": 1,
+              "paid_total_kopecks": 250000,
+              "processed_events": 1
+            },
+            "journal_fields": {
+              "paid_orders": {
+                "check_ref": "T1:2",
+                "field": "paid_orders"
+              },
+              "paid_total_kopecks": {
+                "check_ref": "T1:2",
+                "field": "paid_total_kopecks"
+              },
+              "processed_events": {
+                "check_ref": "T1:2",
+                "field": "processed_events"
+              }
+            }
+          },
+          "elapsed_ms": 0
+        }
+      ]
+    },
+    {
+      "case": "mixed-total",
+      "checks": [
+        {
+          "id": "import",
+          "passed": true,
+          "observed": {
+            "applied": 17,
+            "duplicates": 0,
+            "stale": 0,
+            "rollback_preserved": true
+          }
+        },
+        {
+          "id": "ledger",
+          "passed": true,
+          "observed": {
+            "paid_orders": 12,
+            "paid_total_kopecks": 1591469,
+            "processed_events": 17
+          },
+          "inputs": {
+            "orders": [
+              {
+                "order": "o01",
+                "status": "paid",
+                "amount_kopecks": 127503
+              },
+              {
+                "order": "o02",
+                "status": "pending",
+                "amount_kopecks": 210001
+              },
+              {
+                "order": "o03",
+                "status": "paid",
+                "amount_kopecks": 92417
+              },
+              {
+                "order": "o04",
+                "status": "paid",
+                "amount_kopecks": 58309
+              },
+              {
+                "order": "o05",
+                "status": "canceled",
+                "amount_kopecks": 440321
+              },
+              {
+                "order": "o06",
+                "status": "paid",
+                "amount_kopecks": 115878
+              },
+              {
+                "order": "o07",
+                "status": "paid",
+                "amount_kopecks": 166221
+              },
+              {
+                "order": "o08",
+                "status": "pending",
+                "amount_kopecks": 73550
+              },
+              {
+                "order": "o09",
+                "status": "paid",
+                "amount_kopecks": 49817
+              },
+              {
+                "order": "o10",
+                "status": "paid",
+                "amount_kopecks": 311773
+              },
+              {
+                "order": "o11",
+                "status": "canceled",
+                "amount_kopecks": 120909
+              },
+              {
+                "order": "o12",
+                "status": "paid",
+                "amount_kopecks": 214253
+              },
+              {
+                "order": "o13",
+                "status": "paid",
+                "amount_kopecks": 86321
+              },
+              {
+                "order": "o14",
+                "status": "pending",
+                "amount_kopecks": 227682
+              },
+              {
+                "order": "o15",
+                "status": "paid",
+                "amount_kopecks": 72519
+              },
+              {
+                "order": "o16",
+                "status": "paid",
+                "amount_kopecks": 192039
+              },
+              {
+                "order": "o17",
+                "status": "paid",
+                "amount_kopecks": 104419
+              }
+            ],
+            "event_ids": [
+              "d01",
+              "d02",
+              "d03",
+              "d04",
+              "d05",
+              "d06",
+              "d07",
+              "d08",
+              "d09",
+              "d10",
+              "d11",
+              "d12",
+              "d13",
+              "d14",
+              "d15",
+              "d16",
+              "d17"
+            ]
+          }
+        }
+      ],
+      "shape_only_accepts_first": true,
+      "wrong_facts_in_shape_valid_first": [],
+      "status": "ready_for_review",
+      "gate": "pass",
+      "attempts": 2,
+      "stages": [
+        {
+          "id": "import",
+          "specialist": "Инженер импорта",
+          "prompt": "prompts/order-reconciliation/import.md",
+          "prompt_sha256": "28ebf3ede4749a8fc0f3ae083a2551255d8356ae415cec2f0697dfb7ad2d116b",
+          "skill": ".agents/skills/studio-debug/SKILL.md",
+          "skill_sha256": "54c392c798f58c0f93455614d6af6fb57c1dac7e0995b16289d1d06865ff45af",
+          "available_refs": [
+            "S1:1",
+            "S1:3",
+            "S1:4",
+            "S1:5",
+            "S1:6",
+            "T1:1"
+          ],
+          "status": "verified",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "accepted",
+              "response": {
+                "facts": {
+                  "applied": 17,
+                  "duplicates": 0,
+                  "stale": 0,
+                  "rollback_preserved": true
+                }
+              },
+              "mismatches": []
+            }
+          ],
+          "result": {
+            "facts": {
+              "applied": 17,
+              "duplicates": 0,
+              "stale": 0,
+              "rollback_preserved": true
+            },
+            "journal_fields": {
+              "applied": {
+                "check_ref": "T1:1",
+                "field": "applied"
+              },
+              "duplicates": {
+                "check_ref": "T1:1",
+                "field": "duplicates"
+              },
+              "stale": {
+                "check_ref": "T1:1",
+                "field": "stale"
+              },
+              "rollback_preserved": {
+                "check_ref": "T1:1",
+                "field": "rollback_preserved"
+              }
+            }
+          },
+          "elapsed_ms": 0
+        },
+        {
+          "id": "finance",
+          "specialist": "Аналитик сверки",
+          "prompt": "prompts/order-reconciliation/finance.md",
+          "prompt_sha256": "3ff9d05b623fb3c3645af3b8955f2f849c11ceddbaee1111a7a78f771987ad86",
+          "skill": ".agents/skills/studio-review/SKILL.md",
+          "skill_sha256": "a7518c0cf23b53540b8299399d789a5a4d80030a6026e86b9cbc78c54785f2b6",
+          "available_refs": [
+            "S1:1",
+            "S1:3",
+            "S1:4",
+            "S1:5",
+            "S1:6",
+            "T1:2"
+          ],
+          "status": "verified",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "accepted",
+              "response": {
+                "facts": {
+                  "paid_orders": 12,
+                  "paid_total_kopecks": 1591469,
+                  "processed_events": 17
+                }
+              },
+              "mismatches": []
+            }
+          ],
+          "result": {
+            "facts": {
+              "paid_orders": 12,
+              "paid_total_kopecks": 1591469,
+              "processed_events": 17
+            },
+            "journal_fields": {
+              "paid_orders": {
+                "check_ref": "T1:2",
+                "field": "paid_orders"
+              },
+              "paid_total_kopecks": {
+                "check_ref": "T1:2",
+                "field": "paid_total_kopecks"
+              },
+              "processed_events": {
+                "check_ref": "T1:2",
+                "field": "processed_events"
+              }
+            }
+          },
+          "elapsed_ms": 0
+        }
+      ]
+    },
+    {
+      "case": "broken-importer",
+      "checks": [
+        {
+          "id": "import",
+          "passed": false,
+          "observed": {
+            "applied": 2,
+            "duplicates": 0,
+            "stale": 0,
+            "rollback_preserved": false
+          }
+        },
+        {
+          "id": "ledger",
+          "passed": false,
+          "observed": {
+            "paid_orders": 2,
+            "paid_total_kopecks": 680000,
+            "processed_events": 3
+          },
+          "inputs": {
+            "orders": [
+              {
+                "order": "o1",
+                "status": "paid",
+                "amount_kopecks": 250000
+              },
+              {
+                "order": "o2",
+                "status": "paid",
+                "amount_kopecks": 430000
+              },
+              {
+                "order": "o3",
+                "status": "pending",
+                "amount_kopecks": 0
+              }
+            ],
+            "event_ids": [
+              "keep",
+              "p1",
+              "p2"
+            ]
+          }
+        }
+      ],
+      "shape_only_accepts_first": false,
+      "wrong_facts_in_shape_valid_first": [],
+      "status": "blocked",
+      "gate": "fail",
+      "attempts": 0,
+      "stages": []
+    }
+  ]
+}

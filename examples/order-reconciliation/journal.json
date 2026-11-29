@@ -1,0 +1,45 @@
+[
+  {
+    "id": "import",
+    "passed": true,
+    "observed": {
+      "applied": 3,
+      "duplicates": 0,
+      "stale": 0,
+      "rollback_preserved": true
+    }
+  },
+  {
+    "id": "ledger",
+    "passed": true,
+    "observed": {
+      "paid_orders": 2,
+      "paid_total_kopecks": 191346,
+      "processed_events": 3
+    },
+    "inputs": {
+      "orders": [
+        {
+          "order": "o1",
+          "status": "paid",
+          "amount_kopecks": 123456
+        },
+        {
+          "order": "o2",
+          "status": "pending",
+          "amount_kopecks": 260000
+        },
+        {
+          "order": "o3",
+          "status": "paid",
+          "amount_kopecks": 67890
+        }
+      ],
+      "event_ids": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    }
+  }
+]

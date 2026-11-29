@@ -117,5 +117,67 @@
       "prompt": "prompts/ticket-review/lead.md",
       "skill": "studio-planning"
     }
+  },
+  "order-reconciliation": {
+    "name": "Проверка импорта заказов и оплаченной суммы",
+    "task": "Сверь результаты импорта и оплаченную сумму по измерениям SQLite. Две роли проверяют разные группы показателей.",
+    "brief": "examples/order-reconciliation/brief.md",
+    "journal": "examples/order-reconciliation/journal.json",
+    "decision": "verified-facts",
+    "specialists": [
+      {
+        "id": "import",
+        "name": "Инженер импорта",
+        "prompt": "prompts/order-reconciliation/import.md",
+        "skill": "studio-debug",
+        "checks": [
+          "import"
+        ],
+        "sources": [],
+        "facts": {
+          "applied": {
+            "check": "import",
+            "field": "applied"
+          },
+          "duplicates": {
+            "check": "import",
+            "field": "duplicates"
+          },
+          "stale": {
+            "check": "import",
+            "field": "stale"
+          },
+          "rollback_preserved": {
+            "check": "import",
+            "field": "rollback_preserved"
+          }
+        }
+      },
+      {
+        "id": "finance",
+        "name": "Аналитик сверки",
+        "prompt": "prompts/order-reconciliation/finance.md",
+        "skill": "studio-review",
+        "checks": [
+          "ledger"
+        ],
+        "sources": [],
+        "facts": {
+          "paid_orders": {
+            "check": "ledger",
+            "field": "paid_orders"
+          },
+          "paid_total_kopecks": {
+            "check": "ledger",
+            "field": "paid_total_kopecks"
+          },
+          "processed_events": {
+            "check": "ledger",
+            "field": "processed_events"
+          }
+        },
+        "derive_from_check_inputs": true
+      }
+    ]
   }
 }

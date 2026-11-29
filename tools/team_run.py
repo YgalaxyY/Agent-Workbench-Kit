@@ -126,6 +126,9 @@ def read_journal(path):
 
 
 def execute(plan, complete, model, journal=None):
+    automatic = plan.get("decision") == "verified-facts"
+    if automatic and (not plan["specialists"] or any(not role.get("facts") for role in plan["specialists"])):
+        raise workbench.WorkbenchError("Автоматическое решение требует назначенных фактов у каждой роли.")
     manifest = []
     if journal is not None and "journal" not in plan:
         raise workbench.WorkbenchError("Этот профиль получает наблюдения из встроенной проверки.")
@@ -156,6 +159,12 @@ def execute(plan, complete, model, journal=None):
         }
     base = {"task": plan["task"], "brief": rendered(brief_evidence)}
     gate_passed = bool(checks) and all(row["passed"] for row in checks)
+    report = {"schema": 1, "profile": plan["profile"], "task": plan["task"], "model": model,
+              "sources": manifest, "checks": checks, "gate": "pass" if gate_passed else "fail"}
+    if automatic:
+        report["decision_source"] = "journal_and_facts"
+        if not gate_passed:
+            return {**report, "stages": [], "evidence": {}, "status": "blocked"}
     evidence = {**brief_evidence, **dict(observed.values()), **previous}
     work = []
 
@@ -168,6 +177,15 @@ def execute(plan, complete, model, journal=None):
             assigned_sources.update(lines)
         evidence.update(assigned_sources)
         packet = {**base, "source": rendered(assigned_sources), "checks": rendered(assigned_checks)}
+        if role.get("derive_from_check_inputs"):
+            visible = {}
+            for name in role["checks"]:
+                inputs = checks_by_id[name].get("inputs")
+                if not isinstance(inputs, dict):
+                    raise workbench.WorkbenchError(f"Для проверки {name} нет входных строк.")
+                ref, record = observed[name]
+                visible[ref] = {**record, "text": json.dumps({"id": name, "inputs": inputs}, ensure_ascii=False)}
+            packet.update(checks=rendered(visible), derive_from_check_inputs=True)
         allowed = {**brief_evidence, **assigned_sources, **assigned_checks}
         if role.get("compare_baseline"):
             allowed.update(previous)
@@ -217,17 +235,18 @@ def execute(plan, complete, model, journal=None):
 
     status = "blocked"
     if all(stage["status"] == "verified" for stage in stages):
-        lead_inputs = {**brief_evidence, **dict(observed.values()), **cited(stages)}
-        lead = call(plan["lead"], {**base, "specialist_reports": [
-            {"specialist": stage["specialist"], **stage["result"]} for stage in stages
-        ], "checks": rendered(dict(observed.values())), "evidence": rendered(lead_inputs)},
-                    lead_inputs, reviewing=True)
-        stages.append(lead)
-        if gate_passed and lead.get("result", {}).get("verdict") == "accept":
+        if automatic:
             status = "ready_for_review"
-    return {"schema": 1, "profile": plan["profile"], "task": plan["task"], "model": model,
-            "sources": manifest, "checks": checks, "gate": "pass" if gate_passed else "fail",
-            "stages": stages, "evidence": cited(stages), "status": status}
+        else:
+            lead_inputs = {**brief_evidence, **dict(observed.values()), **cited(stages)}
+            lead = call(plan["lead"], {**base, "specialist_reports": [
+                {"specialist": stage["specialist"], **stage["result"]} for stage in stages
+            ], "checks": rendered(dict(observed.values())), "evidence": rendered(lead_inputs)},
+                        lead_inputs, reviewing=True)
+            stages.append(lead)
+            if gate_passed and lead.get("result", {}).get("verdict") == "accept":
+                status = "ready_for_review"
+    return {**report, "stages": stages, "evidence": cited(stages), "status": status}
 
 
 def main(argv=None):

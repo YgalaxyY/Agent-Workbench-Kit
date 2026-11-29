@@ -28,10 +28,11 @@ def checked_response(complete, kind, packet, instructions, facts, attempts):
     }
     journal = {name: {key: item[key] for key in ("check_ref", "field")} for name, item in facts.items()}
     payload = {**packet, "journal_fields": journal}
-    prompt = instructions + (
-        "\nВерни каждое значение в объекте facts. Найди его по check_ref и field "
-        "в наблюдениях checks. Запрашиваются числа, строки или логические значения."
-    )
+    if packet.get("derive_from_check_inputs"):
+        method = "Рассчитай значения из inputs той записи checks, на которую указывает check_ref."
+    else:
+        method = "Найди каждое значение по check_ref и field в наблюдениях checks."
+    prompt = instructions + "\nВерни объект facts. " + method
 
     for number in (1, 2):
         response = complete(kind, payload, schema, prompt)
