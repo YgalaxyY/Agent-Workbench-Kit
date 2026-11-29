@@ -354,9 +354,12 @@ def directory(snapshot, term="", topic=None, section=None):
     return rows
 
 
-def context(task, catalog, refresh=False):
+def context(task, catalog, refresh=False, bundled=False):
     plan = studio.plan(task)
-    snapshot, state, problems = choose_snapshot(catalog, refresh)
+    if bundled:
+        snapshot, state, problems = load_projection(SNAPSHOT, catalog), "bundled", {}
+    else:
+        snapshot, state, problems = choose_snapshot(catalog, refresh)
     return {
         **plan,
         "collection": describe(snapshot, state, problems),
@@ -410,7 +413,8 @@ def main():
                 if args.command == "catalog":
                     result["matches"] = directory(snapshot, args.term, args.topic, args.section) if snapshot else []
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 2 if result.get("state") == "unavailable" else 0
+        return 2 if (result.get("state") == "unavailable"
+                     or result.get("collection", {}).get("state") == "unavailable") else 0
     except REFRESH_ERRORS as error:
         print(f"Операция не завершена ({type(error).__name__}).", file=sys.stderr)
         return 2
