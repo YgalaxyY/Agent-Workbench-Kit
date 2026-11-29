@@ -1,0 +1,233 @@
+[
+  {
+    "id": "BMC-0029",
+    "title": "Проектный контекст Claude Code",
+    "note": "Сопоставь границы проектных инструкций и контекста у текущего клиента.",
+    "url": null,
+    "terms": "контекст инструкции project context"
+  },
+  {
+    "id": "BMC-0048",
+    "title": "Разбор списка задач",
+    "note": "Преобразуй список дел в несколько результатов с проверкой и ближайшим шагом.",
+    "url": null,
+    "terms": "план задачи приоритет"
+  },
+  {
+    "id": "BMC-0049",
+    "title": "Сравнение вариантов",
+    "note": "Сравни варианты по влияющим на выбор ограничениям и стоимости проверки.",
+    "url": null,
+    "terms": "выбор варианты решение"
+  },
+  {
+    "id": "BMC-0051",
+    "title": "Проверка утверждений",
+    "note": "Разложи утверждение на проверяемые части и найди опору для каждой.",
+    "url": null,
+    "terms": "факт утверждение цитата evidence"
+  },
+  {
+    "id": "BMC-0059",
+    "title": "План развития идеи",
+    "note": "Уточни аудиторию, сценарий и критерий первого этапа.",
+    "url": null,
+    "terms": "идея прототип план"
+  },
+  {
+    "id": "BMC-0065",
+    "title": "Практика языка",
+    "note": "Подбери короткое упражнение и новый пример для проверки переноса.",
+    "url": null,
+    "terms": "язык упражнение обучение"
+  },
+  {
+    "id": "BMC-0077",
+    "title": "Elicit",
+    "note": "Вспомогательный каталог литературы. Утверждение проверяй по самой статье.",
+    "url": "https://elicit.com/",
+    "terms": "литература статья papers"
+  },
+  {
+    "id": "BMC-0079",
+    "title": "Scite",
+    "note": "Инструмент поиска контекста цитирования. Сверяй вывод с полным текстом.",
+    "url": "https://scite.ai/features",
+    "terms": "публикация цитирование citation"
+  },
+  {
+    "id": "BMC-0085",
+    "title": "Roadmap.sh Projects",
+    "note": "Подбери небольшой учебный проект по нужному уровню.",
+    "url": "https://roadmap.sh/projects",
+    "terms": "обучение roadmaps практика проекты"
+  },
+  {
+    "id": "BMC-0089",
+    "title": "STORM",
+    "note": "Система подготовки обзоров. Проверь цепочку от утверждения до источника.",
+    "url": "https://github.com/stanford-oval/storm",
+    "terms": "research обзор источники"
+  },
+  {
+    "id": "BMC-0092",
+    "title": "OpenDeepResearcher",
+    "note": "Справочный пример поиска источников и синтеза с проверкой ссылок.",
+    "url": "https://github.com/mshumer/OpenDeepResearcher",
+    "terms": "research исследование sources"
+  },
+  {
+    "id": "BMC-0093",
+    "title": "Open Researcher",
+    "note": "Справочный пример исследовательского агента. Прочитай первичную страницу перед выводом.",
+    "url": "https://github.com/firecrawl/open-researcher",
+    "terms": "research поиск источники"
+  },
+  {
+    "id": "BMC-0111",
+    "title": "Gemini Notebook",
+    "note": "Кандидат для работы с документами. Сначала проверь доступ и допустимость загрузки.",
+    "url": "https://support.google.com/gemininotebook/",
+    "terms": "документы notebook pdf анализ"
+  },
+  {
+    "id": "BMC-0113",
+    "title": "Jane Street Agent Skills",
+    "note": "Источник идей для упражнений и разбора технических задач.",
+    "url": "https://github.com/janestreet/agent_skills",
+    "terms": "программирование практика learning"
+  },
+  {
+    "id": "BMC-0115",
+    "title": "Stanford CME 295",
+    "note": "Курс о языковых моделях и агентах. Выбери нужную лекцию и проверь понимание отдельным упражнением.",
+    "url": "https://cme295.stanford.edu/",
+    "terms": "stanford llm языковые модели обучение лекция"
+  },
+  {
+    "id": "BMC-0127",
+    "title": "Dolphin",
+    "note": "Кандидат для извлечения структуры PDF. Сверь таблицы и порядок чтения с оригиналом.",
+    "url": "https://github.com/bytedance/Dolphin",
+    "terms": "pdf таблицы извлечение документы"
+  },
+  {
+    "id": "BMC-0130",
+    "title": "Cline",
+    "note": "Кандидат для сравнения клиентов разработки. Проверь права сеанса и используемые инструменты.",
+    "url": "https://github.com/cline/cline",
+    "terms": "код агент cli"
+  },
+  {
+    "id": "BMC-0142",
+    "title": "Agency Agents",
+    "note": "Примеры специализаций. Задай один проверяемый вопрос и нужный формат ответа.",
+    "url": "https://github.com/msitarzewski/agency-agents?tab=readme-ov-file",
+    "terms": "роли agents ревью"
+  },
+  {
+    "id": "BMC-0144",
+    "title": "Addy Osmani Agent Skills",
+    "note": "Сопоставь инженерные процедуры с конкретным дефектом и проверкой.",
+    "url": "https://github.com/addyosmani/agent-skills",
+    "terms": "код отладка тест regression review"
+  },
+  {
+    "id": "BMC-0145",
+    "title": "GBrain",
+    "note": "Справочный пример управления контекстом. Сверяй область, актуальность и источник записей.",
+    "url": "https://github.com/garrytan/gbrain",
+    "terms": "контекст память продолжение memory"
+  },
+  {
+    "id": "BMC-0146",
+    "title": "ub-mode",
+    "note": "Справочный проект для изучения коротких циклов проверки изменений.",
+    "url": "https://github.com/unclebob/ub-mode",
+    "terms": "debug отладка тесты tdd"
+  },
+  {
+    "id": "BMC-0147",
+    "title": "Elephant Goldfish Model",
+    "note": "Материал о границах контекста и передаче состояния между этапами.",
+    "url": "https://github.com/google/elephant-goldfish-model",
+    "terms": "контекст handoff план ревью"
+  },
+  {
+    "id": "BMC-0148",
+    "title": "Stageshow",
+    "note": "Справочник для интерфейсных решений. Проверь сценарий пользователя в работающем экземпляре.",
+    "url": "https://github.com/benjitaylor/skills",
+    "terms": "ui интерфейс дизайн frontend"
+  },
+  {
+    "id": "BMC-0149",
+    "title": "Документация по работе с Claude",
+    "note": "Клиентский материал для сравнения приёмов. Проверь их применимость в текущем сеансе.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
+    "terms": "claude исследование документация"
+  },
+  {
+    "id": "BMC-0151",
+    "title": "Modern Web Guidance",
+    "note": "Инженерный источник для проверки мобильных состояний и доступности веб-интерфейса.",
+    "url": "https://github.com/GoogleChrome/modern-web-guidance",
+    "terms": "сайт веб доступность адаптивность a11y keyboard"
+  },
+  {
+    "id": "BMC-0152",
+    "title": "Gestures",
+    "note": "Материал о жестах. Проверь доступный способ выполнить то же действие с клавиатуры или кнопкой.",
+    "url": "https://aiforui.dev/skills/gestures",
+    "terms": "mobile жесты мобильный"
+  },
+  {
+    "id": "BMC-0157",
+    "title": "deslop-please",
+    "note": "Кандидат для проверки Rust-кода с учётом стека и подходящих локальных инструментов.",
+    "url": "https://github.com/deterministic-machines/deslop-please",
+    "terms": "rust lint отладка"
+  },
+  {
+    "id": "BMC-0158",
+    "title": "Deft",
+    "note": "Каталог UI-процедур. Проверь соответствие конкретному сценарию и доступность в сеансе.",
+    "url": "https://usedeft.dev/",
+    "terms": "ui дизайн интерфейс"
+  },
+  {
+    "id": "BMC-0170",
+    "title": "LocalSend",
+    "note": "Кандидат для локальной передачи файлов. Проверь одно тестовое отправление между целевыми устройствами.",
+    "url": "https://github.com/localsend/localsend",
+    "terms": "файлы устройства локально сеть"
+  },
+  {
+    "id": "BMC-0192",
+    "title": "План недели",
+    "note": "Запиши наблюдаемые итоги и доступное время. В конце недели сверь исходный план с результатом.",
+    "url": null,
+    "terms": "план неделя время"
+  },
+  {
+    "id": "BMC-0214",
+    "title": "Real-ESRGAN",
+    "note": "Кандидат для масштабирования изображений. Проверь качество края и деталей на образце.",
+    "url": "https://github.com/xinntao/Real-ESRGAN",
+    "terms": "медиа изображение upscale"
+  },
+  {
+    "id": "BMC-0222",
+    "title": "OwnYourCode",
+    "note": "Пример обучения, при котором человек сначала пробует решить задачу сам.",
+    "url": "https://github.com/DanielPodolsky/ownyourcode",
+    "terms": "обучение практика код exercise"
+  },
+  {
+    "id": "BMC-0228",
+    "title": "NumPy Quickstart",
+    "note": "Официальный пример работы с массивами. Сверяй API с установленной версией.",
+    "url": "https://numpy.org/doc/stable/user/quickstart.html",
+    "terms": "numpy python массивы обучение"
+  }
+]
