@@ -112,11 +112,12 @@ class LocalModel:
         self.model = model
         self.timeout = timeout
 
-    def __call__(self, role, payload, schema):
+    def __call__(self, role, payload, schema, instruction=None):
+        prompt = ROLE_PROMPTS[role] if instruction is None else instruction
         request = Request(self.url, data=json.dumps({
             "model": self.model,
             "messages": [
-                {"role": "system", "content": SYSTEM + "\n" + ROLE_PROMPTS[role]},
+                {"role": "system", "content": SYSTEM + "\n" + prompt},
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False, indent=2)},
             ],
             "stream": False,

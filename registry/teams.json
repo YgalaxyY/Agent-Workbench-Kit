@@ -1,0 +1,75 @@
+{
+  "catalog-release": {
+    "name": "Проверка релиза каталога Bookmarkcore",
+    "task": "Проверь готовность обновления клиента Bookmarkcore к расширению публичного каталога. Новый корректный маршрут должен приниматься. При недоступности или повреждении источника рабочий каталог должен оставаться доступен. Проверь правила публикации данных и дай решение по релизу.",
+    "brief": "examples/catalog-release/brief.md",
+    "checks": "catalog-release",
+    "baseline": "examples/catalog-release/checks-before.json",
+    "specialists": [
+      {
+        "id": "contract",
+        "name": "Инженер API-контракта",
+        "prompt": "prompts/catalog-release/contract.md",
+        "skill": "studio-research",
+        "checks": [
+          "new-route",
+          "dangling-reference",
+          "missing-required-route",
+          "unknown-schema"
+        ],
+        "sources": [
+          {
+            "path": "tools/agent_context.py",
+            "symbol": "project"
+          }
+        ]
+      },
+      {
+        "id": "reliability",
+        "name": "Инженер надёжности",
+        "prompt": "prompts/catalog-release/reliability.md",
+        "skill": "studio-debug",
+        "checks": [
+          "timeout",
+          "dangling-reference"
+        ],
+        "sources": [
+          {
+            "path": "tools/agent_context.py",
+            "symbol": "sync"
+          },
+          {
+            "path": "tools/agent_context.py",
+            "symbol": "choose_snapshot"
+          }
+        ]
+      },
+      {
+        "id": "qa",
+        "name": "Инженер по тестированию",
+        "compare_baseline": true,
+        "prompt": "prompts/catalog-release/qa.md",
+        "skill": "studio-review",
+        "checks": [
+          "new-route",
+          "timeout",
+          "dangling-reference",
+          "missing-required-route",
+          "unknown-schema"
+        ],
+        "sources": [
+          {
+            "path": "tools/catalog_release_checks.py",
+            "symbol": "checks"
+          }
+        ]
+      }
+    ],
+    "lead": {
+      "id": "release",
+      "name": "Релиз-инженер",
+      "prompt": "prompts/catalog-release/release.md",
+      "skill": "studio-planning"
+    }
+  }
+}

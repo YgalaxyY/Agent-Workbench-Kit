@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 476" role="img" aria-labelledby="title desc">
+  <title id="title">От запроса до решения по релизу Bookmarkcore</title>
+  <desc id="desc">Запрос направляется инженеру API-контракта, инженеру надёжности и инженеру по тестированию. У каждого свой промпт и процедура. Заключения и результаты проверок получает релиз-инженер.</desc>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#131a28"/><stop offset="1" stop-color="#242638"/>
+    </linearGradient>
+    <marker id="end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#cbbcf9"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1078" height="474" rx="22" fill="url(#base)" stroke="#52607a" stroke-width="2"/>
+  <g fill="none" stroke="#cbbcf9" stroke-width="2" marker-end="url(#end)">
+    <path d="M227 228h22v-83h28"/><path d="M227 228h50"/><path d="M227 228h22v94h28"/>
+    <path d="M647 145h38v83h50"/><path d="M647 228h88"/><path d="M647 322h38v-94h50"/>
+    <path d="M877 295v45"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="32" y="45" font-size="32" font-weight="700" fill="#f1f4fa">Релиз клиента Bookmarkcore</text>
+    <text x="32" y="72" font-size="16" fill="#c8d1e2">Одна инженерная задача, три отдельных работы и решение по проверенным данным</text>
+    <g fill="#252c40" stroke="#68768e">
+      <rect x="31" y="157" width="196" height="143" rx="13"/>
+      <rect x="280" y="105" width="367" height="77" rx="12"/>
+      <rect x="280" y="193" width="367" height="77" rx="12"/>
+      <rect x="280" y="281" width="367" height="77" rx="12"/>
+    </g>
+    <g fill="#302c46" stroke="#9b86bf">
+      <rect x="738" y="156" width="313" height="139" rx="13"/>
+      <rect x="738" y="343" width="313" height="75" rx="12"/>
+    </g>
+    <g font-weight="650" font-size="20" fill="#f8f4ff">
+      <text x="47" y="186">Запрос на релиз</text>
+      <text x="297" y="134">Инженер API-контракта</text>
+      <text x="297" y="222">Инженер надёжности</text>
+      <text x="297" y="310">Инженер по тестированию</text>
+      <text x="756" y="186">Релиз-инженер</text>
+      <text x="756" y="372">Решение о готовности</text>
+    </g>
+    <g font-size="15" fill="#cfd7e8">
+      <text x="47" y="213">Принять новый маршрут</text><text x="47" y="237">Сохранить кэш при сбое</text>
+      <text x="47" y="265" fill="#cbbaf5">Профиль catalog-release</text>
+      <text x="297" y="157">contract.md · studio-research · правила схемы</text>
+      <text x="297" y="245">reliability.md · studio-debug · запись и откат</text>
+      <text x="297" y="333">qa.md · studio-review · регрессия и границы</text>
+      <text x="756" y="213">release.md · studio-planning</text>
+      <text x="756" y="238">Три заключения + пять проверок</text>
+      <text x="756" y="264" fill="#d6c3ff">Обязательные проверки в коде</text>
+      <text x="756" y="394">Ссылки на исходник и наблюдения</text>
+    </g>
+    <text x="32" y="429" font-size="18" fill="#e4dafc">До исправления · 4 из 5</text>
+    <text x="278" y="429" font-size="18" font-weight="650" fill="#c4efd6">После исправления · 5 из 5</text>
+  </g>
+</svg>
