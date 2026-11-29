@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1112" role="img" aria-labelledby="title desc">
+  <title id="title">Последний билет. Проверка ответа от задачи до решения</title>
+  <desc id="desc">На стенде два покупателя борются за один билет. В журнале одна бронь и один выданный билет после повтора подтверждения. Инженер бронирования сообщил одну бронь. Сохранённый ошибочный ответ QA назвал пять билетов. Workbench обнаружил расхождение с журналом и повторно запросил только QA. Модель вернула один билет. Релиз-инженер принял проверенные факты. Обе попытки QA остались в отчёте.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#181d2e"/>
+      <stop offset="1" stop-color="#131722"/>
+    </linearGradient>
+    <pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#bdaddc" opacity=".26"/>
+    </pattern>
+    <marker id="next" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#c9b7fd"/>
+    </marker>
+    <marker id="accepted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#9ee4cb"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="1110" rx="28" fill="url(#bg)" stroke="#49506c" stroke-width="2"/>
+  <path d="M532 2H851Q878 2 878 29V214H532Z" fill="url(#dots)"/>
+
+  <!-- Arrows are behind the cards so their endpoints read as connections. -->
+  <g fill="none" stroke="#c9b7fd" stroke-width="3" marker-end="url(#next)">
+    <path d="M440 255V281"/>
+    <path d="M440 403V423H235Q227 423 227 431V448"/>
+    <path d="M440 423H645Q653 423 653 431V448"/>
+    <path d="M653 570V605"/>
+    <path d="M653 752V785"/>
+    <path d="M653 889V933"/>
+  </g>
+  <path d="M227 570V587Q227 597 217 597H140Q130 597 130 607V933" fill="none" stroke="#9ee4cb" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#accepted)"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="52" y="72" fill="#f7f4ff" font-size="52" font-weight="720" letter-spacing="-1.8">Последний билет</text>
+    <text x="54" y="111" fill="#c8c4dc" font-size="25">Как Workbench проверяет ответ по журналу</text>
+
+    <rect x="53" y="143" width="774" height="112" rx="17" fill="#25283e" stroke="#645d85"/>
+    <text x="78" y="185" fill="#e9e0ff" font-size="32" font-weight="680">Задача</text>
+    <text x="79" y="217" fill="#f0edf7" font-size="26">Два покупателя, один билет.</text>
+    <text x="79" y="244" fill="#c9c4d8" font-size="24">Отдельно проверяем повтор подтверждения оплаты.</text>
+
+    <rect x="53" y="284" width="774" height="119" rx="17" fill="#25283e" stroke="#645d85"/>
+    <text x="78" y="325" fill="#e9e0ff" font-size="32" font-weight="680">Две проверки в журнале</text>
+    <line x1="438" x2="438" y1="339" y2="383" stroke="#5e5b7a"/>
+    <text x="79" y="374" fill="#ddd4fa" font-size="28" font-weight="630">T1:1</text>
+    <text x="165" y="374" fill="#f5f1ff" font-size="31" font-weight="680">1 бронь</text>
+    <text x="464" y="374" fill="#ddd4fa" font-size="28" font-weight="630">T1:2</text>
+    <text x="550" y="374" fill="#f5f1ff" font-size="31" font-weight="680">1 выдача</text>
+
+    <rect x="53" y="451" width="367" height="119" rx="16" fill="#203833" stroke="#79aa9a"/>
+    <text x="76" y="490" fill="#d9f5eb" font-size="27" font-weight="680">Инженер бронирования</text>
+    <text x="76" y="535" fill="#a8ebd2" font-size="34" font-weight="700">1 бронь · принято</text>
+
+    <rect x="479" y="451" width="348" height="119" rx="16" fill="#3a2938" stroke="#af786e"/>
+    <text x="502" y="489" fill="#ffe6dd" font-size="29" font-weight="680">QA-инженер</text>
+    <text x="502" y="523" fill="#ffb9a7" font-size="34" font-weight="720">5 билетов</text>
+    <text x="502" y="552" fill="#ebc9c8" font-size="23">Сохранённый ответ</text>
+
+    <rect x="218" y="608" width="609" height="144" rx="18" fill="#302945" stroke="#9f89d0" stroke-width="1.5"/>
+    <text x="244" y="651" fill="#f3eaff" font-size="33" font-weight="720">Сверка Workbench</text>
+    <text x="245" y="690" fill="#f4ecff" font-size="30" font-weight="680"><tspan fill="#ffb9a7">Ответ 5</tspan><tspan> ≠ </tspan><tspan fill="#a8ebd2">журнал 1</tspan></text>
+    <text x="245" y="728" fill="#e0d6ef" font-size="25">Расхождение отправлено только QA.</text>
+
+    <rect x="218" y="788" width="609" height="101" rx="17" fill="#203833" stroke="#79aa9a"/>
+    <text x="244" y="829" fill="#defff2" font-size="30" font-weight="710">Повторный ответ QA</text>
+    <text x="662" y="829" fill="#c1e8da" font-size="24" font-weight="610">Qwen3-4B</text>
+    <text x="245" y="866" fill="#a8ebd2" font-size="29" font-weight="650">1 билет · совпал с журналом</text>
+
+    <rect x="53" y="936" width="774" height="116" rx="17" fill="#25283e" stroke="#8e7cbe" stroke-width="1.5"/>
+    <text x="79" y="978" fill="#f7f2ff" font-size="33" font-weight="710">Релиз-инженер принял результат</text>
+    <text x="79" y="1017" fill="#d8d0e7" font-size="26">Ему переданы подтверждённые факты.</text>
+
+    <text x="56" y="1085" fill="#c8c4dc" font-size="24">Обе попытки QA сохранены в отчёте.</text>
+  </g>
+</svg>
