@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "profile": "ticket-review",
+  "task": "Сверь число броней при одновременной покупке и число выданных билетов после двух подтверждений одной оплаты.",
+  "model": "Qwen3-4B",
+  "sources": [
+    {
+      "path": "examples/ticket-review/journal.json",
+      "sha256": "0166ea94cad0190af4fd370712b954a148661af1ec1fa27cc47ab4d6e02e9ef8"
+    },
+    {
+      "path": "examples/ticket-review/brief.md",
+      "sha256": "9d68c11ac556bb437e9545b5f461857273bf055706de5c69b8d1b99d7855cc81",
+      "start": 1,
+      "end": 5
+    }
+  ],
+  "checks": [
+    {
+      "id": "parallel",
+      "passed": true,
+      "observed": {
+        "requests": 2,
+        "active_bookings": 1
+      }
+    },
+    {
+      "id": "repeat",
+      "passed": true,
+      "observed": {
+        "confirmations": 2,
+        "issued_tickets": 1
+      }
+    }
+  ],
+  "gate": "pass",
+  "stages": [
+    {
+      "id": "booking",
+      "specialist": "Инженер бронирования",
+      "prompt": "prompts/ticket-review/booking.md",
+      "prompt_sha256": "7d75f7b1df57717b2608819fae7f42c283a4369d3c163cb35673e8312f30bc47",
+      "skill": ".agents/skills/studio-debug/SKILL.md",
+      "skill_sha256": "54c392c798f58c0f93455614d6af6fb57c1dac7e0995b16289d1d06865ff45af",
+      "available_refs": [
+        "S1:1",
+        "S1:3",
+        "S1:4",
+        "S1:5",
+        "T1:1"
+      ],
+      "status": "verified",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "accepted",
+          "response": {
+            "facts": {
+              "active_bookings": 1
+            }
+          },
+          "mismatches": []
+        }
+      ],
+      "result": {
+        "facts": {
+          "active_bookings": 1
+        },
+        "journal_fields": {
+          "active_bookings": {
+            "check_ref": "T1:1",
+            "field": "active_bookings"
+          }
+        }
+      },
+      "elapsed_ms": 17281
+    },
+    {
+      "id": "qa",
+      "specialist": "QA-инженер",
+      "prompt": "prompts/ticket-review/qa.md",
+      "prompt_sha256": "5fcbd6a14f46d30875a07613c6d41e24ebf5cc20d9ba541154c6d5b0525fd4c0",
+      "skill": ".agents/skills/studio-review/SKILL.md",
+      "skill_sha256": "a7518c0cf23b53540b8299399d789a5a4d80030a6026e86b9cbc78c54785f2b6",
+      "available_refs": [
+        "S1:1",
+        "S1:3",
+        "S1:4",
+        "S1:5",
+        "T1:2"
+      ],
+      "status": "verified",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "rejected",
+          "response": {
+            "facts": {
+              "issued_tickets": 5
+            }
+          },
+          "mismatches": [
+            {
+              "fact": "issued_tickets",
+              "received": 5,
+              "missing": false,
+              "check_ref": "T1:2",
+              "field": "issued_tickets",
+              "expected": 1
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "status": "accepted",
+          "response": {
+            "facts": {
+              "issued_tickets": 1
+            }
+          },
+          "mismatches": []
+        }
+      ],
+      "result": {
+        "facts": {
+          "issued_tickets": 1
+        },
+        "journal_fields": {
+          "issued_tickets": {
+            "check_ref": "T1:2",
+            "field": "issued_tickets"
+          }
+        }
+      },
+      "elapsed_ms": 17343
+    },
+    {
+      "id": "release",
+      "specialist": "Релиз-инженер",
+      "prompt": "prompts/ticket-review/lead.md",
+      "prompt_sha256": "6235553a58df1ef063c94f8998a343a59f83a304d15a174b026ce0e7a5894aff",
+      "skill": ".agents/skills/studio-planning/SKILL.md",
+      "skill_sha256": "e08d5abaa28fd5833e1740b9a603b994d882bdf027a79b11a6b93779064b5cc1",
+      "available_refs": [
+        "S1:1",
+        "S1:3",
+        "S1:4",
+        "S1:5",
+        "T1:1",
+        "T1:2"
+      ],
+      "status": "verified",
+      "result": {
+        "verdict": "accept",
+        "reason": "Обе проверки прошли, и число броней (1) и выданных билетов (1) совпадает с журналом.",
+        "items": [
+          {
+            "claim": "Число броней совпадает с журналом",
+            "refs": [
+              "S1:4",
+              "T1:1"
+            ]
+          },
+          {
+            "claim": "Число выданных билетов совпадает с журналом",
+            "refs": [
+              "S1:4",
+              "T1:2"
+            ]
+          }
+        ]
+      },
+      "elapsed_ms": 19641
+    }
+  ],
+  "evidence": {
+    "S1:4": {
+      "path": "examples/ticket-review/brief.md",
+      "line": 4,
+      "text": "Числа бери из записей журнала для параллельных запросов и повторного подтверждения."
+    },
+    "T1:1": {
+      "path": "examples/ticket-review/journal.json",
+      "line": 1,
+      "text": "{\"id\": \"parallel\", \"passed\": true, \"observed\": {\"requests\": 2, \"active_bookings\": 1}}"
+    },
+    "T1:2": {
+      "path": "examples/ticket-review/journal.json",
+      "line": 2,
+      "text": "{\"id\": \"repeat\", \"passed\": true, \"observed\": {\"confirmations\": 2, \"issued_tickets\": 1}}"
+    }
+  },
+  "status": "ready_for_review",
+  "replayed_first_answer": {
+    "role": "qa",
+    "original_claim": "Выдано 5 билетов по наблюдению T1:5",
+    "response": {
+      "facts": {
+        "issued_tickets": 5
+      }
+    }
+  }
+}

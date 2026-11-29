@@ -71,5 +71,51 @@
       "prompt": "prompts/catalog-release/release.md",
       "skill": "studio-planning"
     }
+  },
+  "ticket-review": {
+    "name": "Сверка журнала последнего билета",
+    "task": "Сверь число броней при одновременной покупке и число выданных билетов после двух подтверждений одной оплаты.",
+    "brief": "examples/ticket-review/brief.md",
+    "journal": "examples/ticket-review/journal.json",
+    "specialists": [
+      {
+        "id": "booking",
+        "name": "Инженер бронирования",
+        "skill": "studio-debug",
+        "prompt": "prompts/ticket-review/booking.md",
+        "checks": [
+          "parallel"
+        ],
+        "sources": [],
+        "facts": {
+          "active_bookings": {
+            "check": "parallel",
+            "field": "active_bookings"
+          }
+        }
+      },
+      {
+        "id": "qa",
+        "name": "QA-инженер",
+        "skill": "studio-review",
+        "prompt": "prompts/ticket-review/qa.md",
+        "checks": [
+          "repeat"
+        ],
+        "sources": [],
+        "facts": {
+          "issued_tickets": {
+            "check": "repeat",
+            "field": "issued_tickets"
+          }
+        }
+      }
+    ],
+    "lead": {
+      "id": "release",
+      "name": "Релиз-инженер",
+      "prompt": "prompts/ticket-review/lead.md",
+      "skill": "studio-planning"
+    }
   }
 }

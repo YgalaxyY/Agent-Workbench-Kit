@@ -1,0 +1,8 @@
+{
+  "original_claim": "Выдано 5 билетов по наблюдению T1:5",
+  "response": {
+    "facts": {
+      "issued_tickets": 5
+    }
+  }
+}

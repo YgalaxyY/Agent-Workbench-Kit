@@ -1,0 +1,12 @@
+[
+  {
+    "id": "parallel",
+    "passed": true,
+    "observed": {"requests": 2, "active_bookings": 1}
+  },
+  {
+    "id": "repeat",
+    "passed": true,
+    "observed": {"confirmations": 2, "issued_tickets": 1}
+  }
+]

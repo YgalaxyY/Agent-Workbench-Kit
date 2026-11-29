@@ -11,6 +11,7 @@ from uuid import uuid4
 
 import catalog_release_checks
 import studio
+import team_facts
 import workbench
 
 
@@ -67,9 +68,9 @@ def rendered(evidence):
     return [f"{ref} [{record['path']}] {record['text']}" for ref, record in evidence.items()]
 
 
-def check_evidence(observations):
+def check_evidence(observations, path):
     return {row["id"]: (f"T1:{index}", {
-        "path": "tool:catalog_release_checks", "line": index,
+        "path": path, "line": index,
         "text": json.dumps({
             "id": row["id"], "passed": row["passed"], "observed": row["observed"],
         }, ensure_ascii=False),
@@ -108,10 +109,35 @@ def discharge(response, schema):
     return {**response, "items": findings}
 
 
-def execute(plan, complete, model):
-    checks = CHECKS[plan["checks"]]()
-    observed = check_evidence(checks)
+def read_journal(path):
+    with path.open("rb") as stream:
+        raw = stream.read(64_001)
+    if len(raw) > 64_000:
+        raise workbench.WorkbenchError("Журнал проверок превышает 64 КБ.")
+    checks = json.loads(raw)
+    if not isinstance(checks, list) or not checks or any(
+        not isinstance(row, dict) or not isinstance(row.get("id"), str) or not row["id"]
+        or type(row.get("passed")) is not bool or not isinstance(row.get("observed"), dict)
+        for row in checks
+    ) or len({row["id"] for row in checks}) != len(checks):
+        raise workbench.WorkbenchError("Журнал должен содержать уникальные проверки id, passed и observed.")
+    return checks, sha256(raw).hexdigest()
+
+
+def execute(plan, complete, model, journal=None):
     manifest = []
+    if journal is not None and "journal" not in plan:
+        raise workbench.WorkbenchError("Этот профиль получает наблюдения из встроенной проверки.")
+    if "journal" in plan:
+        journal_path = Path(journal).resolve() if journal is not None else ROOT / plan["journal"]
+        checks, digest = read_journal(journal_path)
+        evidence_path = journal_path.name if journal is not None else plan["journal"]
+        manifest.append({"path": evidence_path, "sha256": digest})
+    else:
+        checks = CHECKS[plan["checks"]]()
+        evidence_path = "tool:catalog_release_checks"
+    observed = check_evidence(checks, evidence_path)
+    checks_by_id = {row["id"]: row for row in checks}
     brief, brief_evidence = excerpt({"path": plan["brief"]}, "S1")
     manifest.append(brief)
     previous = {}
@@ -157,12 +183,20 @@ def execute(plan, complete, model):
                  "available_refs": sorted(allowed), "status": "verified"}
         kind = "review" if reviewing else "draft"
         try:
-            schema = assignment_schema(allowed, reviewing)
-            result = discharge(complete(kind, {**packet, "procedure": skill}, schema, instructions + (
-                "\nДля каждого вывода выбери source_ref из строк исходника и check_ref из T1. "
-                "Перефразируй конкретное наблюдение, опираясь на эти две ссылки."
-            )), schema)
-            workbench.validate(kind, result, allowed)
+            payload = {**packet, "procedure": skill}
+            if spec := role.get("facts"):
+                assigned = {name: checks_by_id[name] for name in role["checks"]}
+                facts = team_facts.bind(spec, assigned, observed)
+                stage["attempts"] = []
+                result = team_facts.checked_response(complete, kind, payload, instructions, facts,
+                                                     stage["attempts"])
+            else:
+                schema = assignment_schema(allowed, reviewing)
+                result = discharge(complete(kind, payload, schema, instructions + (
+                    "\nДля каждого вывода выбери source_ref из строк исходника и check_ref из T1. "
+                    "Перефразируй конкретное наблюдение, опираясь на эти две ссылки."
+                )), schema)
+                workbench.validate(kind, result, allowed)
             stage["result"] = result
         except workbench.WorkbenchError as error:
             stage.update(status="blocked", error=str(error))
@@ -174,8 +208,11 @@ def execute(plan, complete, model):
         stages = [job.result() for job in jobs]
 
     def cited(stages):
-        return {ref: evidence[ref] for stage in stages
-                for item in stage.get("result", {}).get("items", []) for ref in item["refs"]}
+        refs = dict.fromkeys(ref for stage in stages for item in stage.get("result", {}).get("items", [])
+                             for ref in item["refs"])
+        refs.update(dict.fromkeys(item["check_ref"] for stage in stages
+                                  for item in stage.get("result", {}).get("journal_fields", {}).values()))
+        return {ref: evidence[ref] for ref in refs}
 
     status = "blocked"
     if all(stage["status"] == "verified" for stage in stages):
@@ -204,6 +241,7 @@ def main(argv=None):
     run.add_argument("--model", required=True)
     run.add_argument("--timeout", type=int, default=180)
     run.add_argument("--out", type=Path)
+    run.add_argument("--journal", type=Path, help="Локальный журнал проверок для профиля с проверяемыми фактами.")
     args = parser.parse_args(argv)
     try:
         plan = dispatch(args.profile, args.task)
@@ -216,7 +254,7 @@ def main(argv=None):
         if path.exists():
             raise workbench.WorkbenchError("Выходной отчёт уже существует.")
         complete = workbench.LocalModel(args.base_url, args.model, args.timeout)
-        report = execute(plan, complete, args.model)
+        report = execute(plan, complete, args.model, journal=args.journal)
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("x", encoding="utf-8") as output:
             json.dump(report, output, ensure_ascii=False, indent=2)
