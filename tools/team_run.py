@@ -12,6 +12,7 @@ from uuid import uuid4
 import catalog_release_checks
 import studio
 import team_facts
+import team_report
 import workbench
 
 
@@ -234,6 +235,9 @@ def main(argv=None):
     parts = parser.add_subparsers(dest="command", required=True)
     preview = parts.add_parser("plan", help="Показать, кому и с какими материалами уйдёт задача.")
     run = parts.add_parser("run", help="Выполнить локальный прогон и сохранить отчёт.")
+    report_view = parts.add_parser("report", help="Собрать HTML из сохранённого отчёта.")
+    report_view.add_argument("source", type=Path)
+    report_view.add_argument("--out", type=Path, required=True)
     for command in (preview, run):
         command.add_argument("profile")
         command.add_argument("--task", help="Уточнить формулировку задачи в рамках профильной команды.")
@@ -244,6 +248,10 @@ def main(argv=None):
     run.add_argument("--journal", type=Path, help="Локальный журнал проверок для профиля с проверяемыми фактами.")
     args = parser.parse_args(argv)
     try:
+        if args.command == "report":
+            team_report.write(args.source, args.out)
+            print(args.out)
+            return 0
         plan = dispatch(args.profile, args.task)
         if args.command == "plan":
             workbench.print_json(plan)

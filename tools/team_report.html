@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Отчёт о прогоне · Agent Workbench</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--page:#10131e;--panel:#1b2030;--border:#373d54;--ink:#f5f1fb;--muted:#c0bed1;--accent:#d8cbff;--good:#a9ead2;--bad:#ffbeb0}
+    html{scroll-margin-top:12px}
+    body{margin:0;background:radial-gradient(ellipse at 84% 0,#2d2846 0,transparent 720px),var(--page);color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+    main{max-width:1040px;margin:0 auto;padding:38px 30px 64px}
+    h1,h2,h3,p,dl,dd{margin:0}
+    header,.stage-title{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    header{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px}
+    header p{display:flex;align-items:center;gap:11px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+    header i{width:10px;height:10px;background:var(--accent);border-radius:2px;transform:rotate(45deg)}
+    nav{display:flex;gap:18px}
+    a{color:var(--accent);text-underline-offset:3px}
+    a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    .meta,.muted,.audit-meta,.replay{color:var(--muted)}
+    .meta{font-size:.9rem;overflow-wrap:anywhere}
+    h1{font-size:clamp(2.25rem,5.6vw,3.65rem);letter-spacing:-.055em;line-height:1.02;margin:8px 0 12px}
+    .task{font-size:1.12rem;max-width:800px;overflow-wrap:anywhere}
+    .status{margin:15px 0}
+    .status,.tag{display:inline-flex;padding:4px 10px;border:1px solid var(--border);border-radius:8px;font-size:.82rem;font-weight:700}
+    .good{color:var(--good)}
+    .bad{color:var(--bad)}
+    .metrics,.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .metrics div,.compare div{padding:13px 16px;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+    dt{color:var(--muted);font-size:.86rem}
+    dd{font-weight:750;font-size:1.72rem;line-height:1.25;margin-top:4px;overflow-wrap:anywhere;white-space:pre-wrap}
+    .replay{margin:14px 0 0;font-size:.94rem}
+    section{margin-top:26px;scroll-margin-top:14px}
+    h2{margin-bottom:12px;font-size:1.34rem;letter-spacing:-.014em}
+    .audit{border:1px solid #797094;background:#242339;padding:17px;border-radius:13px}
+    .audit h2{margin-bottom:2px}
+    .audit-meta{margin-bottom:13px;overflow-wrap:anywhere}
+    .compare .bad{border-color:#895e64;background:#352a3a}
+    .compare .good{border-color:#537e73;background:#233633}
+    .role-grid,.journal-grid{display:grid;gap:10px}
+    .stage,.check{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:15px 16px;min-width:0}
+    h3{font-size:1.05rem;overflow-wrap:anywhere}
+    code,pre{font-family:Consolas,'IBM Plex Mono',monospace;font-size:.9em}
+    .stage-note{margin-top:8px}
+    ul{padding-left:18px;margin:6px 0}
+    li,.stage-note{overflow-wrap:anywhere}
+    details{margin-top:10px;border-top:1px solid var(--border);padding-top:7px}
+    summary{cursor:pointer;color:var(--accent);font-weight:650}
+    summary .tag{margin:0 0 0 9px}
+    pre{background:#131724;border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;color:#eae5f5}
+    .check h3 code{margin-left:7px;color:var(--muted)}
+    .sources{margin-top:24px}
+    @media(max-width:540px){
+      main{padding:20px 14px 36px}
+      header{margin-bottom:16px}
+      nav{font-size:.88rem;gap:12px}
+      .metrics,.compare{gap:6px}
+      .metrics div,.compare div{padding:9px 7px}
+      dd{font-size:1.38rem}
+      dt{font-size:.8rem}
+      .audit{padding:12px}
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header><p><i aria-hidden="true"></i>Agent Workbench</p><nav aria-label="Разделы отчёта"><a href="#roles">Роли</a><a href="#journal">Журнал</a></nav></header>
+  <p class="meta">$profile · $model</p>
+  <h1>Отчёт о прогоне</h1>
+  <p class="task">$task</p>
+  <p class="status $status_class">$status</p>
+  <dl class="metrics"><div><dt>Проверки</dt><dd>$passed / $check_count</dd></div><div><dt>Роли</dt><dd>$role_count</dd></div><div><dt>Повторы</dt><dd>$retry_count</dd></div></dl>
+  $replayed
+  $highlight
+  <section id="roles"><h2>Ответы ролей</h2><div class="role-grid">$roles</div></section>
+  <section id="journal"><h2>Журнал проверок</h2><div class="journal-grid">$journal</div></section>
+  <details class="sources"><summary>Источники и доказательства</summary><pre>$sources</pre></details>
+</main>
+</body>
+</html>
